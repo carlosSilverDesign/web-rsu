@@ -15,6 +15,29 @@
   padding-bottom: var(--space-4xl);
 }
 
+.c-iniciativas__header {
+  max-width: 980px;
+  margin-bottom: var(--space-2xl);
+}
+
+.c-iniciativas__lead {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.25vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--color-text-dark);
+  margin-bottom: var(--space-md);
+  letter-spacing: -0.015em;
+}
+
+.c-iniciativas__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 600;
+  color: var(--color-primary-teal);
+  margin-bottom: 0;
+}
+
 .c-iniciativas__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

@@ -1,16 +1,15 @@
 /**
  * HERO BANNER - CONTROLADOR JAVASCRIPT
  * Proyecto: Web RSU - Universidad Norbert Wiener
- * Características: Swiper v11 con autoplay pausado en hover y parallax con scroll
+ * Características: Soporte para banner estático con parallax suave y slider opcional
  */
 
 export function initHero() {
   const heroSliderEl = document.getElementById('hero-slider');
-  if (!heroSliderEl) return;
-
-  // Comprobar si Swiper está disponible
-  if (typeof window.Swiper !== 'undefined') {
-    const heroSwiper = new window.Swiper(heroSliderEl, {
+  
+  // Si existe el slider, inicializar Swiper
+  if (heroSliderEl && typeof window.Swiper !== 'undefined') {
+    new window.Swiper(heroSliderEl, {
       slidesPerView: 1,
       spaceBetween: 0,
       loop: true,
@@ -31,25 +30,12 @@ export function initHero() {
       navigation: {
         prevEl: '.c-hero-slider__btn--prev',
         nextEl: '.c-hero-slider__btn--next'
-      },
-      keyboard: {
-        enabled: true,
-        onlyInViewport: true
-      },
-      a11y: {
-        prevSlideMessage: 'Diapositiva anterior',
-        nextSlideMessage: 'Diapositiva siguiente',
-        firstSlideMessage: 'Primera diapositiva',
-        lastSlideMessage: 'Última diapositiva',
-        paginationBulletMessage: 'Ir a diapositiva {{index}}'
       }
     });
-
-    window.heroSwiperInstance = heroSwiper;
   }
 
   // ==========================================================================
-  // PARALLAX SUAVE EN CAPAS DE FONDO CON EL SCROLL
+  // PARALLAX SUAVE EN CAPAS DE FONDO CON EL SCROLL (Funciona en estático o slider)
   // ==========================================================================
   const bgWraps = document.querySelectorAll('.c-hero-slide__bg-wrap');
   if (bgWraps.length > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

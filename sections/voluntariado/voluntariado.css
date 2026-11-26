@@ -302,6 +302,52 @@
   margin-bottom: var(--space-xl);
 }
 
+/* Indicadores de impacto para Brigada Ambiental */
+.c-brigada-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+  .c-brigada-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.c-brigada-stat {
+  background: rgba(15, 132, 143, 0.08);
+  border: 1px solid rgba(15, 132, 143, 0.2);
+  border-radius: var(--radius-card);
+  padding: 16px 14px;
+  text-align: center;
+  transition: transform var(--duration-hover) ease, background var(--duration-hover) ease;
+}
+
+.c-brigada-stat:hover {
+  transform: translateY(-2px);
+  background: rgba(15, 132, 143, 0.14);
+}
+
+.c-brigada-stat__number {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: var(--font-weight-black);
+  color: var(--color-primary-teal);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.c-brigada-stat__label {
+  font-size: 0.88rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-dark, #16202E);
+  line-height: 1.35;
+}
+
 .c-brigada-feature-item {
   display: flex;
   align-items: flex-start;

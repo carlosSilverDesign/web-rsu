@@ -155,6 +155,15 @@
 .c-hero-slide .c-hero-slide__title,
 .c-hero-slide .c-hero-slide__text,
 .c-hero-slide .c-hero-slide__actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* En caso de que se use Swiper con múltiples slides */
+.swiper-slide:not(.swiper-slide-active) .c-hero-slide__eyebrow,
+.swiper-slide:not(.swiper-slide-active) .c-hero-slide__title,
+.swiper-slide:not(.swiper-slide-active) .c-hero-slide__text,
+.swiper-slide:not(.swiper-slide-active) .c-hero-slide__actions {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity var(--duration-reveal) var(--ease-out-quad),
@@ -162,28 +171,35 @@
 }
 
 /* Cascada cuando el slide está activo */
-.c-hero-slide.swiper-slide-active .c-hero-slide__eyebrow {
-  opacity: 1;
-  transform: translateY(0);
+.c-hero-slide.swiper-slide-active .c-hero-slide__eyebrow,
+.c-hero-banner .c-hero-slide__eyebrow {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
   transition-delay: 0.1s;
 }
 
-.c-hero-slide.swiper-slide-active .c-hero-slide__title {
-  opacity: 1;
-  transform: translateY(0);
+.c-hero-slide.swiper-slide-active .c-hero-slide__title,
+.c-hero-banner .c-hero-slide__title {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
   transition-delay: 0.2s;
+  text-align: left;
 }
 
-.c-hero-slide.swiper-slide-active .c-hero-slide__text {
-  opacity: 1;
-  transform: translateY(0);
+.c-hero-slide.swiper-slide-active .c-hero-slide__text,
+.c-hero-banner .c-hero-slide__text {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
   transition-delay: 0.3s;
+  text-align: left;
 }
 
-.c-hero-slide.swiper-slide-active .c-hero-slide__actions {
-  opacity: 1;
-  transform: translateY(0);
+.c-hero-slide.swiper-slide-active .c-hero-slide__actions,
+.c-hero-banner .c-hero-slide__actions {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
   transition-delay: 0.4s;
+  text-align: left;
 }
 
 /* ==========================================================================

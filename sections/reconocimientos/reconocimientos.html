@@ -1,13 +1,13 @@
 <!-- ==========================================================================
-     SECCIÓN 5 (HOME): RECONOCIMIENTOS OBTENIDOS
+     SECCIÓN 5 (HOME): RECONOCIMIENTOS OBTENIDOS (SLIDER HORIZONTAL)
      Proyecto: Web RSU - Universidad Norbert Wiener (Brief 8.1)
-     Contenido: Los 5 reconocimientos y sellos oficiales de sostenibilidad
+     Contenido: 6 reconocimientos oficiales con transición suave, navegación y ver más
      ========================================================================== -->
 <section id="reconocimientos" class="c-reconocimientos section-wrap" aria-label="Reconocimientos y Acreditaciones Obtenidas">
   <div class="container">
 
-    <!-- Encabezado de Sección Editorial (Título a la izquierda, Subtítulo a la derecha) -->
-    <header class="c-section-intro c-transition-in">
+    <!-- Encabezado de Sección Editorial: Title y Subtitle centrados verticalmente -->
+    <header class="c-section-intro c-reconocimientos__header c-transition-in">
       <div class="c-section-intro__title-col">
         <h2 class="c-section-title">
           Reconocimientos <span class="c-text-emphasis">Obtenidos</span>
@@ -20,120 +20,222 @@
       </div>
     </header>
 
-    <!-- Rejilla de los 5 Reconocimientos Oficiales -->
-    <div class="c-reconocimientos__grid">
+    <!-- Flechas de navegación del Slider (fuera del header, alineadas a la derecha) -->
+    <div class="c-reconocimientos__nav-wrap c-transition-in">
+      <div class="c-reconocimientos__nav" aria-label="Controles del carrusel de reconocimientos">
+        <button type="button" class="c-reconocimientos__btn c-reconocimientos__btn--prev" aria-label="Ver reconocimiento anterior">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="c-reconocimientos__btn c-reconocimientos__btn--next" aria-label="Ver reconocimiento siguiente">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
 
-      <!-- ====================================================================
-           RECONOCIMIENTO 1: PERÚ POR LOS ODS
-           ==================================================================== -->
-      <article class="c-card c-card--interactive c-award-card c-transition-in stagger-1">
-        <div class="c-award-card__logo-wrap">
-          <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Logo Premio Perú por los ODS">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="7"></circle>
-              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-            </svg>
-            <span>Perú por los ODS</span>
-          </div>
-        </div>
-        
-        <div class="c-award-card__body">
-          <h3 class="c-award-card__title">Perú por los ODS</h3>
-          <p class="c-award-card__desc">
-            Reconocimiento por la iniciativa <strong>Centro Odontológico Wiener: salud bucal para todos</strong>, llevando atención preventiva de calidad a poblaciones vulnerables.
-          </p>
-        </div>
-      </article>
+    <!-- Slider Swiper Horizontal de Reconocimientos -->
+    <div class="swiper c-reconocimientos__slider" id="reconocimientos-slider">
+      <div class="swiper-wrapper">
 
-      <!-- ====================================================================
-           RECONOCIMIENTO 2: EMPRESAS QUE TRANSFORMAN EL PAÍS
-           ==================================================================== -->
-      <article class="c-card c-card--interactive c-award-card c-transition-in stagger-2">
-        <div class="c-award-card__logo-wrap">
-          <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Logo Empresas que Transforman el País">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            <span>Empresas que Transforman</span>
-          </div>
-        </div>
-
-        <div class="c-award-card__body">
-          <h3 class="c-award-card__title">Empresas que Transforman el País</h3>
-          <p class="c-award-card__desc">
-            Distinción por el impacto del <strong>Centro Odontológico Wiener</strong> y el proyecto <strong>Terapia que transforma vidas</strong>, articulando salud y educación.
-          </p>
-        </div>
-      </article>
-
-      <!-- ====================================================================
-           RECONOCIMIENTO 3: SELLO COMPROMISO METARED S
-           ==================================================================== -->
-      <article class="c-card c-card--interactive c-award-card c-transition-in stagger-3">
-        <div class="c-award-card__logo-wrap">
-          <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Logo Sello Compromiso Metared S">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            <span>Sello Metared S</span>
-          </div>
+        <!-- ====================================================================
+             RECONOCIMIENTO 1: PERÚ POR LOS ODS
+             ==================================================================== -->
+        <div class="swiper-slide c-reconocimientos__slide">
+          <article class="c-card c-card--interactive c-award-card">
+            <div class="c-award-card__logo-wrap">
+              <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Fotografía y Sello: Perú por los ODS">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="7"></circle>
+                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                </svg>
+                <span>Perú por los ODS</span>
+              </div>
+            </div>
+            
+            <div class="c-award-card__body">
+              <h3 class="c-award-card__title">Perú por los ODS</h3>
+              <p class="c-award-card__desc">
+                Reconocimiento otorgado en la categoría personas por la Iniciativa Centro Odontológico Wiener: salud bucal para todos.
+              </p>
+              <div class="c-award-card__action">
+                <a href="https://www.uwiener.edu.pe/noticias/universidad-norbertwiener-obtuvo-el-reconocimiento-peru-por-los-ods-2026-en-lacategoria-personas-por-la-labor-de-su-centro-odontologico/" target="_blank" rel="noopener noreferrer" class="c-btn c-btn--outline c-btn--sm c-award-card__btn">
+                  <span>Ver más</span>
+                  <svg class="c-btn__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
 
-        <div class="c-award-card__body">
-          <h3 class="c-award-card__title">Sello Compromiso Metared S</h3>
-          <p class="c-award-card__desc">
-            Reconocimiento otorgado por MetaRed S (Universia), que agrupa a universidades iberoamericanas comprometidas con la gestión ética y los ODS.
-          </p>
-        </div>
-      </article>
+        <!-- ====================================================================
+             RECONOCIMIENTO 2: EMPRESAS QUE TRANSFORMAN EL PAÍS
+             ==================================================================== -->
+        <div class="swiper-slide c-reconocimientos__slide">
+          <article class="c-card c-card--interactive c-award-card">
+            <div class="c-award-card__logo-wrap">
+              <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Fotografía y Sello: Empresas que Transforman el País">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>Empresas que Transforman</span>
+              </div>
+            </div>
 
-      <!-- ====================================================================
-           RECONOCIMIENTO 4: HUELLA DE CARBONO PERÚ - MINAM (1ERA ESTRELLA)
-           ==================================================================== -->
-      <article class="c-card c-card--interactive c-award-card c-transition-in stagger-4">
-        <div class="c-award-card__logo-wrap">
-          <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Logo Huella de Carbono Perú - MINAM 1 Estrella">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-            </svg>
-            <span>Huella de Carbono Perú</span>
-          </div>
-        </div>
-
-        <div class="c-award-card__body">
-          <h3 class="c-award-card__title">Huella de Carbono Perú - MINAM</h3>
-          <p class="c-award-card__desc">
-            Reconocimiento oficial del Ministerio del Ambiente por el cálculo riguroso de nuestra huella de carbono institucional y plan de reducción gradual.
-          </p>
-        </div>
-      </article>
-
-      <!-- ====================================================================
-           RECONOCIMIENTO 5: PREMIO METROPOLITANO AL VOLUNTARIADO (LIMA VERDE)
-           ==================================================================== -->
-      <article class="c-card c-card--interactive c-award-card c-award-card--featured c-transition-in stagger-5">
-        <div class="c-award-card__logo-wrap">
-          <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Logo Premio Metropolitano al Voluntariado - Lima Verde">
-            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-              <path d="M4 22h16"></path>
-              <path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"></path>
-              <path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34"></path>
-              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-            </svg>
-            <span>Premio Metropolitano</span>
-          </div>
+            <div class="c-award-card__body">
+              <h3 class="c-award-card__title">Empresas que transforman el país</h3>
+              <p class="c-award-card__desc">
+                Distinción por el impacto social y educativo del Centro Odontológico Wiener y el Proyecto Terapia que transforma vidas.
+              </p>
+              <div class="c-award-card__action">
+                <a href="https://www.uwiener.edu.pe/noticias/universidadnorbert-wiener-recibio-reconocimiento-al-ser-elegida-como-unade-las-empresas-que-transforman-2025/" target="_blank" rel="noopener noreferrer" class="c-btn c-btn--outline c-btn--sm c-award-card__btn">
+                  <span>Ver más</span>
+                  <svg class="c-btn__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
 
-        <div class="c-award-card__body">
-          <h3 class="c-award-card__title">Premio Metropolitano al Voluntariado</h3>
-          <p class="c-award-card__desc">
-            Galardón otorgado por la Municipalidad Metropolitana de Lima en mérito a las labores de arborización, recuperación ambiental y brigadas universitarias.
-          </p>
-        </div>
-      </article>
+        <!-- ====================================================================
+             RECONOCIMIENTO 3: SELLO COMPROMISO METARED S
+             ==================================================================== -->
+        <div class="swiper-slide c-reconocimientos__slide">
+          <article class="c-card c-card--interactive c-award-card">
+            <div class="c-award-card__logo-wrap">
+              <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Fotografía y Sello: Sello Compromiso Metared S">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Sello Metared S</span>
+              </div>
+            </div>
 
+            <div class="c-award-card__body">
+              <h3 class="c-award-card__title">Sello compromiso Metared S</h3>
+              <p class="c-award-card__desc">
+                Reconocimiento otorgado por la transversalización de la Responsabilidad social en el quehacer institucional.
+              </p>
+              <div class="c-award-card__action">
+                <a href="https://www.uwiener.edu.pe/noticias/universidad-norbertwiener-obtuvo-el-sello-de-compromiso-con-la-sostenibilidad-demetared-s-organizacion-que-agrupa-a-universidades-deiberoamerica/" target="_blank" rel="noopener noreferrer" class="c-btn c-btn--outline c-btn--sm c-award-card__btn">
+                  <span>Ver más</span>
+                  <svg class="c-btn__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ====================================================================
+             RECONOCIMIENTO 4: HUELLA DE CARBONO PERÚ - MINAM (1ERA ESTRELLA)
+             ==================================================================== -->
+        <div class="swiper-slide c-reconocimientos__slide">
+          <article class="c-card c-card--interactive c-award-card">
+            <div class="c-award-card__logo-wrap">
+              <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Fotografía y Sello: 1era Estrella Huella de Carbono Perú MINAM">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                </svg>
+                <span>Huella de Carbono Perú</span>
+              </div>
+            </div>
+
+            <div class="c-award-card__body">
+              <h3 class="c-award-card__title">1era estrella Huella de carbono Perú</h3>
+              <p class="c-award-card__desc">
+                Reconocimiento oficial del Ministerio del ambiente por realizar el cálculo de gases de efecto invernadero institucional.
+              </p>
+              <div class="c-award-card__action">
+                <a href="https://www.uwiener.edu.pe/noticias/universidad-norbert-wienerobtiene-la-primera-estrella-del-programa-huella-de-carbono-delministerio-del-ambiente/" target="_blank" rel="noopener noreferrer" class="c-btn c-btn--outline c-btn--sm c-award-card__btn">
+                  <span>Ver más</span>
+                  <svg class="c-btn__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ====================================================================
+             RECONOCIMIENTO 5: PREMIO METROPOLITANO LIMA VERDE 2023 Y 2024
+             ==================================================================== -->
+        <div class="swiper-slide c-reconocimientos__slide">
+          <article class="c-card c-card--interactive c-award-card">
+            <div class="c-award-card__logo-wrap">
+              <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Fotografía y Sello: Premio Metropolitano al Voluntariado Lima Verde">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"></path>
+                  <path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                <span>Premio Metropolitano Lima Verde</span>
+              </div>
+            </div>
+
+            <div class="c-award-card__body">
+              <h3 class="c-award-card__title">Premio Metropolitano al voluntariado en la categoría Lima Verde 2023 y 2024</h3>
+              <p class="c-award-card__desc">
+                Galardón otorgado por la Municipalidad de Lima en mérito a las labores de arborización y promoción del cuidado ambiental.
+              </p>
+              <div class="c-award-card__action">
+                <a href="https://www.uwiener.edu.pe/noticias/universidad-norbert-wienerrecibe-reconocimiento-metropolitano-al-voluntariado-2024otorgado-por-la-municipalidad-de-lima/" target="_blank" rel="noopener noreferrer" class="c-btn c-btn--outline c-btn--sm c-award-card__btn">
+                  <span>Ver más</span>
+                  <svg class="c-btn__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ====================================================================
+             RECONOCIMIENTO 6: PREMIO GOTA DE ORO SUNASS 2026
+             ==================================================================== -->
+        <div class="swiper-slide c-reconocimientos__slide">
+          <article class="c-card c-card--interactive c-award-card">
+            <div class="c-award-card__logo-wrap">
+              <div class="c-img-placeholder c-award-card__logo-placeholder" data-placeholder-label="Fotografía y Sello: Premio Gota de Oro Sunass 2026">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+                <span>Premio Gota de Oro Sunass</span>
+              </div>
+            </div>
+
+            <div class="c-award-card__body">
+              <h3 class="c-award-card__title">Premio Gota de oro Sunass 2026</h3>
+              <p class="c-award-card__desc">
+                Reconocimiento como aliado estratégico en la promoción de una cultura de valoración y cuidado del agua.
+              </p>
+              <div class="c-award-card__action">
+                <a href="https://www.uwiener.edu.pe/noticias/universidad-norbert-wienerrecibe-reconocimiento-de-la-sunass-por-ser-un-aliado-estrategicoen-la-promocion-de-la-cultura-de-valoracion-y-cuidado-del-agua/" target="_blank" rel="noopener noreferrer" class="c-btn c-btn--outline c-btn--sm c-award-card__btn">
+                  <span>Ver más</span>
+                  <svg class="c-btn__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- Paginación dinámica (Bullets) -->
+      <div class="c-reconocimientos__pagination swiper-pagination"></div>
     </div>
 
   </div>
