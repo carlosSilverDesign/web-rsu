@@ -300,7 +300,7 @@ A continuación se detalla la especificación para cada módulo según el Brief 
   * Breve texto institucional: *"En la Universidad Norbert Wiener impulsamos el impacto académico, social y ambiental sostenible..."*
   * 2 Botones de acción: "Conoce nuestros proyectos" (Primary Teal) y "Ver logros e impacto" (Outline).
 * **Estilo visual**:
-  * Altura mínima: `85vh` (desktop) con contenedor central `max-width: 1280px`.
+  * Altura: alto máximo de `380px` con contenedor central `max-width: 1280px`.
   * Capa de fondo fotográfica de alta resolución con estudiantes/comunidad y gradiente de legibilidad en teal oscuro (`linear-gradient(90deg, rgba(15, 132, 143, 0.92) 0%, rgba(34, 34, 34, 0.6) 100%)`).
 * **Animaciones & Transiciones (ANZSOG)**:
   * **Entrada del H1**: `translateY(24px) -> 0` y `opacity: 0 -> 1` con duración `0.9s` (`--duration-hero`) y `--ease-out-quad`.

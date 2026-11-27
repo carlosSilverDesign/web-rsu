@@ -10,6 +10,7 @@
 .c-hero {
   position: relative;
   width: 100%;
+  max-height: 380px;
   background-color: var(--color-slate-dark);
   color: var(--color-text-inverse);
   overflow: hidden;
@@ -32,6 +33,19 @@
   box-sizing: border-box;
   padding-top: var(--space-3xl);
   padding-bottom: var(--space-4xl);
+}
+
+/* Banner estático (Home) con alto máximo de 380px */
+.c-hero-banner {
+  min-height: 320px;
+  height: 380px;
+  max-height: 380px;
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+}
+
+.c-hero-banner .c-hero-slide__title:last-child {
+  margin-bottom: 0;
 }
 
 .c-hero-slide__bg-wrap {
@@ -71,13 +85,11 @@
 .c-hero-slide__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(15, 23, 42, 0.94) 0%,
-    rgba(15, 23, 42, 0.85) 45%,
-    rgba(15, 132, 143, 0.55) 85%,
-    rgba(15, 23, 42, 0.4) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(15, 23, 42, 0.94) 0%,
+      rgba(15, 23, 42, 0.85) 45%,
+      rgba(15, 132, 143, 0.55) 85%,
+      rgba(15, 23, 42, 0.4) 100%);
   z-index: 2;
 }
 
@@ -90,7 +102,7 @@
 }
 
 .c-hero-slide__content {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 .c-hero-slide__eyebrow {
@@ -99,7 +111,8 @@
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.12em;
-  color: #2EE5F0; /* Teal brillante para contraste sobre fondo oscuro */
+  color: #2EE5F0;
+  /* Teal brillante para contraste sobre fondo oscuro */
   text-transform: uppercase;
   margin-bottom: var(--space-sm);
 }
@@ -167,7 +180,7 @@
   opacity: 0;
   transform: translateY(24px);
   transition: opacity var(--duration-reveal) var(--ease-out-quad),
-              transform var(--duration-reveal) var(--ease-out-quad);
+    transform var(--duration-reveal) var(--ease-out-quad);
 }
 
 /* Cascada cuando el slide está activo */
@@ -267,8 +280,8 @@
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   transition: background-color var(--duration-fast) ease,
-              border-color var(--duration-fast) ease,
-              transform var(--duration-fast) ease;
+    border-color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
 }
 
 .c-hero-slider__btn:hover {
@@ -290,27 +303,41 @@
    6. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 992px) {
-  .c-hero-slide {
+  .c-hero-slide:not(.c-hero-banner) {
     min-height: 75vh;
     padding-top: var(--space-2xl);
     padding-bottom: var(--space-3xl);
   }
 
+  .c-hero-banner {
+    min-height: 260px;
+    height: auto;
+    max-height: 380px;
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+
   .c-hero-slide__overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(15, 23, 42, 0.95) 0%,
-      rgba(15, 23, 42, 0.88) 60%,
-      rgba(15, 132, 143, 0.7) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(15, 23, 42, 0.95) 0%,
+        rgba(15, 23, 42, 0.88) 60%,
+        rgba(15, 132, 143, 0.7) 100%);
   }
 }
 
 @media (max-width: 576px) {
-  .c-hero-slide {
+  .c-hero-slide:not(.c-hero-banner) {
     min-height: auto;
     padding-top: var(--space-xl);
     padding-bottom: calc(var(--space-4xl) + 20px);
+  }
+
+  .c-hero-banner {
+    min-height: auto;
+    height: auto;
+    max-height: 380px;
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-lg);
   }
 
   .c-hero-slide__actions {
