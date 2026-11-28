@@ -653,8 +653,8 @@
 
           <!-- Barra de Filtros por ODS (Sticky y scroll horizontal en mobile) -->
           <div class="c-academicos-filters c-transition-in">
-            <span class="c-academicos-filters__label">Filtrar iniciativas por ODS:</span>
             <div class="c-filter-group" role="tablist" aria-label="Filtro de iniciativas por ODS">
+              <span class="c-academicos-filters__label">Filtrar iniciativas por ODS:</span>
               <button type="button" class="c-filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
                 Todas (11)
               </button>
@@ -674,154 +674,198 @@
                 ODS 16: Paz, justicia e instituciones sólidas
               </button>
             </div>
+
+            <!-- Flechas de navegación circular para el slider horizontal de iniciativas -->
+            <div class="c-academicos__nav" aria-label="Controles del carrusel de iniciativas">
+              <button type="button" class="c-academicos__btn c-academicos__btn--prev"
+                aria-label="Ver iniciativa académica anterior">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="c-academicos__btn c-academicos__btn--next"
+                aria-label="Ver iniciativa académica siguiente">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <!-- Cuadrícula de Iniciativas Destacadas Estáticas (No clickeables, radio aumentado, 16:9) -->
-          <div class="c-academicos-grid" id="academicos-list">
+          <!-- Slider Horizontal Swiper de Iniciativas Académicas Destacadas (En una sola línea, scroll horizontal) -->
+          <div class="swiper c-academicos__slider" id="academicos-slider">
+            <div class="swiper-wrapper" id="academicos-list">
 
-            <!-- 1. Eco acción: unidos por el ambiente -->
-            <article class="c-card c-academico-card c-transition-in stagger-1" data-category="ods-13">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Eco acción: unidos por el ambiente">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Eco acción: unidos por el ambiente</span>
+              <!-- 1. Eco acción: unidos por el ambiente -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-13">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Eco acción: unidos por el ambiente">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Eco acción: unidos por el ambiente</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 13: Acción por el clima</span>
+                    <h4 class="c-academico-card__title">Eco acción: unidos por el ambiente</h4>
+                    <p class="c-academico-card__desc">Promueve el cuidado ambiental en Lima mediante jornadas de reforestación, recuperación de espacios y protección de espacios marinos.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 13: Acción por el clima</span>
-                <h4 class="c-academico-card__title">Eco acción: unidos por el ambiente</h4>
-                <p class="c-academico-card__desc">Promueve el cuidado ambiental en Lima mediante jornadas de reforestación, recuperación de espacios y protección de espacios marinos.</p>
-              </div>
-            </article>
 
-            <!-- 2. Obstetras sin Fronteras -->
-            <article class="c-card c-academico-card c-transition-in stagger-2" data-category="ods-3">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Obstetras sin Fronteras">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Obstetras sin Fronteras</span>
+              <!-- 2. Obstetras sin Fronteras -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-3">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Obstetras sin Fronteras">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Obstetras sin Fronteras</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
+                    <h4 class="c-academico-card__title">Obstetras sin Fronteras</h4>
+                    <p class="c-academico-card__desc">Promueve el cuidado de la salud sexual mediante el acceso a información confiable, el autocuidado y la prevención de riesgos.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
-                <h4 class="c-academico-card__title">Obstetras sin Fronteras</h4>
-                <p class="c-academico-card__desc">Promueve el cuidado de la salud sexual mediante el acceso a información confiable, el autocuidado y la prevención de riesgos.</p>
-              </div>
-            </article>
 
-            <!-- 3. Nutrición que transforma: educación alimentaria para ollas comunes -->
-            <article class="c-card c-academico-card c-transition-in stagger-3" data-category="ods-3">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Nutrición que transforma: educación alimentaria para ollas comunes">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Nutrición que transforma: ollas comunes</span>
+              <!-- 3. Nutrición que transforma: educación alimentaria para ollas comunes -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-3">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Nutrición que transforma: educación alimentaria para ollas comunes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Nutrición que transforma: ollas comunes</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
+                    <h4 class="c-academico-card__title">Nutrición que transforma: educación alimentaria para ollas comunes</h4>
+                    <p class="c-academico-card__desc">Fortalece las prácticas de alimentación saludable en ollas comunes de Lima a través de talleres educativos, demostraciones culinarias y acompañamiento técnico.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
-                <h4 class="c-academico-card__title">Nutrición que transforma: educación alimentaria para ollas comunes</h4>
-                <p class="c-academico-card__desc">Fortalece las prácticas de alimentación saludable en ollas comunes de Lima a través de talleres educativos, demostraciones culinarias y acompañamiento técnico.</p>
-              </div>
-            </article>
 
-            <!-- 4. Fortalecimiento de capacidades para el emprendimiento de adultos mayores -->
-            <article class="c-card c-academico-card c-transition-in stagger-4" data-category="ods-8">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Fortalecimiento de capacidades para el emprendimiento de adultos mayores">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Emprendimiento de adultos mayores</span>
+              <!-- 4. Fortalecimiento de capacidades para el emprendimiento de adultos mayores -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-8">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Fortalecimiento de capacidades para el emprendimiento de adultos mayores">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Emprendimiento de adultos mayores</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 8: Trabajo decente y crecimiento económico</span>
+                    <h4 class="c-academico-card__title">Fortalecimiento de capacidades para el emprendimiento de adultos mayores</h4>
+                    <p class="c-academico-card__desc">Capacitación itinerante en Lince que impulsa a adultos mayores de Pensión 65 a identificar oportunidades económicas y de emprendimiento en su entorno.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 8: Trabajo decente y crecimiento económico</span>
-                <h4 class="c-academico-card__title">Fortalecimiento de capacidades para el emprendimiento de adultos mayores</h4>
-                <p class="c-academico-card__desc">Capacitación itinerante en Lince que impulsa a adultos mayores de Pensión 65 a identificar oportunidades económicas y de emprendimiento en su entorno.</p>
-              </div>
-            </article>
 
-            <!-- 5. Clínica Jurídica -->
-            <article class="c-card c-academico-card c-transition-in stagger-1" data-category="ods-16">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Clínica Jurídica">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Clínica Jurídica</span>
+              <!-- 5. Clínica Jurídica -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-16">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Clínica Jurídica">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Clínica Jurídica</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 16: Paz, justicia e instituciones sólidas</span>
+                    <h4 class="c-academico-card__title">Clínica Jurídica</h4>
+                    <p class="c-academico-card__desc">Brinda educación legal gratuita (Street Law) en Lima para promover los derechos fundamentales y fortalecer la justicia social.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 16: Paz, justicia e instituciones sólidas</span>
-                <h4 class="c-academico-card__title">Clínica Jurídica</h4>
-                <p class="c-academico-card__desc">Brinda educación legal gratuita (Street Law) en Lima para promover los derechos fundamentales y fortalecer la justicia social.</p>
-              </div>
-            </article>
 
-            <!-- 6. Intervención Comunitaria para la recuperación de la salud bucal -->
-            <article class="c-card c-academico-card c-transition-in stagger-2" data-category="ods-3">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Intervención Comunitaria para la recuperación de la salud bucal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Recuperación de la salud bucal</span>
+              <!-- 6. Intervención Comunitaria para la recuperación de la salud bucal -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-3">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Intervención Comunitaria para la recuperación de la salud bucal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Recuperación de la salud bucal</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
+                    <h4 class="c-academico-card__title">Intervención Comunitaria para la recuperación de la salud bucal</h4>
+                    <p class="c-academico-card__desc">Fortalece la salud oral en comunidades mediante acciones de promoción, prevención y educación en salud.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
-                <h4 class="c-academico-card__title">Intervención Comunitaria para la recuperación de la salud bucal</h4>
-                <p class="c-academico-card__desc">Fortalece la salud oral en comunidades mediante acciones de promoción, prevención y educación en salud.</p>
-              </div>
-            </article>
 
-            <!-- 7. Campaña de donación de sangre: Un latido compartido, una vida salvada -->
-            <article class="c-card c-academico-card c-transition-in stagger-3" data-category="ods-3">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Campaña de donación de sangre: Un latido compartido, una vida salvada">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Campaña de donación de sangre</span>
+              <!-- 7. Campaña de donación de sangre: Un latido compartido, una vida salvada -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-3">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Campaña de donación de sangre: Un latido compartido, una vida salvada">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Campaña de donación de sangre</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
+                    <h4 class="c-academico-card__title">Campaña de donación de sangre: Un latido compartido, una vida salvada</h4>
+                    <p class="c-academico-card__desc">Promueve el hábito solidario de la donación voluntaria, segura y regular de sangre para salvar vidas y abastecer los bancos de sangre locales.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
-                <h4 class="c-academico-card__title">Campaña de donación de sangre: Un latido compartido, una vida salvada</h4>
-                <p class="c-academico-card__desc">Promueve el hábito solidario de la donación voluntaria, segura y regular de sangre para salvar vidas y abastecer los bancos de sangre locales.</p>
-              </div>
-            </article>
 
-            <!-- 8. Estrategias psicoeducativas para una mejor convivencia escolar -->
-            <article class="c-card c-academico-card c-transition-in stagger-4" data-category="ods-4">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Estrategias psicoeducativas para una mejor convivencia escolar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Convivencia escolar</span>
+              <!-- 8. Estrategias psicoeducativas para una mejor convivencia escolar -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-4">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Estrategias psicoeducativas para una mejor convivencia escolar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Convivencia escolar</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 4: Educación de calidad</span>
+                    <h4 class="c-academico-card__title">Estrategias psicoeducativas para una mejor convivencia escolar</h4>
+                    <p class="c-academico-card__desc">Fortalece el bienestar socioemocional de escolares de primaria y secundaria mediante talleres de autoestima, inteligencia emocional y prevención del bullying.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 4: Educación de calidad</span>
-                <h4 class="c-academico-card__title">Estrategias psicoeducativas para una mejor convivencia escolar</h4>
-                <p class="c-academico-card__desc">Fortalece el bienestar socioemocional de escolares de primaria y secundaria mediante talleres de autoestima, inteligencia emocional y prevención del bullying.</p>
-              </div>
-            </article>
 
-            <!-- 9. Quien Cuida También se Cuida mejor -->
-            <article class="c-card c-academico-card c-transition-in stagger-1" data-category="ods-3">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Quien Cuida También se Cuida mejor">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Quien Cuida También se Cuida mejor</span>
+              <!-- 9. Quien Cuida También se Cuida mejor -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-3">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Quien Cuida También se Cuida mejor">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Quien Cuida También se Cuida mejor</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
+                    <h4 class="c-academico-card__title">Quien Cuida También se Cuida mejor</h4>
+                    <p class="c-academico-card__desc">Proyecto orientado a brindar evaluación funcional, consejería fisioterapéutica y actividades preventivas a adultos mayores, personas con discapacidad y cuidadores.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
-                <h4 class="c-academico-card__title">Quien Cuida También se Cuida mejor</h4>
-                <p class="c-academico-card__desc">Proyecto orientado a brindar evaluación funcional, consejería fisioterapéutica y actividades preventivas a adultos mayores, personas con discapacidad y cuidadores.</p>
-              </div>
-            </article>
 
-            <!-- 10. El Hierro es un impulso de tu vida para crecer -->
-            <article class="c-card c-academico-card c-transition-in stagger-2" data-category="ods-3">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: El Hierro es un impulso de tu vida para crecer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>El Hierro es un impulso para crecer</span>
+              <!-- 10. El Hierro es un impulso de tu vida para crecer -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-3">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: El Hierro es un impulso de tu vida para crecer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>El Hierro es un impulso para crecer</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
+                    <h4 class="c-academico-card__title">El Hierro es un impulso de tu vida para crecer</h4>
+                    <p class="c-academico-card__desc">Reduce la anemia infantil en Independencia mediante tamizajes, educación alimentaria afectiva y monitoreo de hábitos saludables en el hogar.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
-                <h4 class="c-academico-card__title">El Hierro es un impulso de tu vida para crecer</h4>
-                <p class="c-academico-card__desc">Reduce la anemia infantil en Independencia mediante tamizajes, educación alimentaria afectiva y monitoreo de hábitos saludables en el hogar.</p>
-              </div>
-            </article>
 
-            <!-- 11. Ciencia que cuida, conocimiento que transforma -->
-            <article class="c-card c-academico-card c-transition-in stagger-3" data-category="ods-3">
-              <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Ciencia que cuida, conocimiento que transforma">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                <span>Ciencia que cuida, conocimiento que transforma</span>
+              <!-- 11. Ciencia que cuida, conocimiento que transforma -->
+              <div class="swiper-slide c-academicos__slide">
+                <article class="c-card c-academico-card" data-category="ods-3">
+                  <div class="c-img-placeholder c-academico-card__media" data-placeholder-label="Foto: Ciencia que cuida, conocimiento que transforma">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>Ciencia que cuida, conocimiento que transforma</span>
+                  </div>
+                  <div class="c-academico-card__body">
+                    <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
+                    <h4 class="c-academico-card__title">Ciencia que cuida, conocimiento que transforma: el compromiso del químico farmacéutico con la nutrición, la prevención y el bienestar comunitario</h4>
+                    <p class="c-academico-card__desc">Promueve el bienestar de adultos mayores y adolescentes mediante talleres de alimentación saludable, cuidado de la piel y pruebas preventivas de laboratorio.</p>
+                  </div>
+                </article>
               </div>
-              <div class="c-academico-card__body">
-                <span class="c-badge c-badge--teal">ODS 3: Salud y bienestar</span>
-                <h4 class="c-academico-card__title">Ciencia que cuida, conocimiento que transforma: el compromiso del químico farmacéutico con la nutrición, la prevención y el bienestar comunitario</h4>
-                <p class="c-academico-card__desc">Promueve el bienestar de adultos mayores y adolescentes mediante talleres de alimentación saludable, cuidado de la piel y pruebas preventivas de laboratorio.</p>
-              </div>
-            </article>
 
+            </div>
+            <!-- Paginación dinámica con bullets -->
+            <div class="c-academicos__pagination swiper-pagination"></div>
           </div>
         </div>
 

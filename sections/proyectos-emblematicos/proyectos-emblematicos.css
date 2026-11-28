@@ -709,17 +709,22 @@
   border-bottom: 1px solid var(--color-border, #E2E8F0);
 }
 
+.c-filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .c-academicos-filters__label {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--color-slate-dark, #1E293B);
-}
-
-.c-filter-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 6px;
+  align-self: center;
 }
 
 .c-filter-btn {
@@ -748,6 +753,43 @@
   font-weight: 700;
 }
 
+/* Controles de Navegación Circular (estilo c-reconocimientos__btn) */
+.c-academicos__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm, 10px);
+  margin-left: auto;
+}
+
+.c-academicos__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border, #CBD5E1);
+  background-color: #FFFFFF;
+  color: var(--color-primary-teal, #0F848F);
+  cursor: pointer;
+  transition: all var(--duration-fast, 0.2s) ease;
+}
+
+.c-academicos__btn:hover:not(.swiper-button-disabled) {
+  background-color: var(--color-primary-teal, #0F848F);
+  color: #FFFFFF;
+  border-color: var(--color-primary-teal, #0F848F);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(15, 132, 143, 0.22);
+}
+
+.c-academicos__btn.swiper-button-disabled,
+.c-academicos__btn.swiper-button-lock {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* En mobile: Fijo en la parte superior, con scroll horizontal y sin conflicto con el menú */
 @media (max-width: 768px) {
   .c-academicos-filters {
@@ -770,14 +812,17 @@
     top: 0px;
   }
 
-  /* Ocultar etiqueta en mobile para optimizar el espacio vertical */
   .c-academicos-filters__label {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.84rem;
+    padding-left: 2px;
   }
 
   .c-filter-group {
     display: flex;
     flex-wrap: nowrap;
+    align-items: center;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -797,11 +842,28 @@
     padding: 6px 14px;
     font-size: 0.84rem;
   }
+
+  .c-academicos__nav {
+    display: none; /* En mobile el usuario navega fluidamente por touch swipe */
+  }
 }
 
 /* ==========================================================================
-   7. CUADRÍCULA DE 11 INICIATIVAS ACADÉMICAS DESTACADAS
+   7. SLIDER HORIZONTAL SWIPER DE 11 INICIATIVAS ACADÉMICAS DESTACADAS
    ========================================================================== */
+.c-academicos__slider {
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: var(--space-xl);
+}
+
+.c-academicos__slide {
+  height: auto;
+  display: flex;
+  box-sizing: border-box;
+}
+
+/* Compatibilidad con la grilla previa si se usa */
 .c-academicos-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -826,21 +888,50 @@
 .c-academico-card {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100%;
   background-color: var(--color-card-bg, #FFFFFF);
   border: 1px solid var(--color-border, #E2E8F0);
   border-radius: 14px; /* Aumento del borde redondeado */
   overflow: hidden;
   cursor: default; /* No son clickeables */
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: transform var(--duration-hover, 0.2s) ease, box-shadow var(--duration-hover, 0.2s) ease, border-color var(--duration-hover, 0.2s) ease;
 }
 
 .c-academico-card:hover {
   border-color: #CBD5E1;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  transform: translateY(-4px);
 }
 
 .c-academico-card.is-hidden {
   display: none;
+}
+
+/* Paginación dinámica por bullets (estilo reconocimientos) */
+.c-academicos__pagination {
+  position: static;
+  margin-top: var(--space-xl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.c-academicos__pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-border, #CBD5E1);
+  opacity: 0.8;
+  border-radius: 50%;
+  transition: all var(--duration-fast, 0.2s) ease;
+}
+
+.c-academicos__pagination .swiper-pagination-bullet-active {
+  background-color: var(--color-primary-teal, #0F848F);
+  width: 26px;
+  border-radius: 6px;
+  opacity: 1;
 }
 
 /* Imágenes proporcionales a 16:9 */

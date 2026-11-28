@@ -6,6 +6,7 @@
 
 import { initLenis } from './lenis-init.js';
 import { initScrollObserver } from './scroll-observer.js';
+import { initRingsParallax } from './rings-parallax.js';
 import { initHeader } from '../../sections/header/header.js';
 import { initHero } from '../../sections/hero/hero.js';
 import { initIniciativas } from '../../sections/iniciativas/iniciativas.js';
@@ -65,6 +66,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 15. Inicializar Noticias RSU (Página interna Noticias)
   initNoticias();
+
+  // 16. Inicializar Motor Global de Anillos SVG Parallax (Estilo ANZSOG)
+  initRingsParallax();
 
   console.log('✅ Web RSU Norbert Wiener: Módulos del Home y páginas internas inicializados.');
 });

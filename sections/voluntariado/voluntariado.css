@@ -81,21 +81,146 @@
   box-shadow: 0 18px 40px rgba(15, 132, 143, 0.16);
 }
 
-/* Decoración superior de curvas topográficas en Teal */
-.c-voluntariado-card__decor {
+/* ==========================================================================
+   ANILLOS CONCÉNTRICOS SVG ENMASCARADOS CON EFECTO PARALLAX (ESTILO ANZSOG)
+   ========================================================================== */
+.c-voluntariado-card__rings-wrap {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 220px;
-  height: 130px;
+  inset: 0;
   pointer-events: none;
+  overflow: hidden; /* Enmascara y corta los anillos con el border-radius del card */
   z-index: 2;
-  overflow: hidden;
+
+  /* ========================================================================
+     CONTROLES DE POSICIÓN, TAMAÑO Y ANCLAJE (EDITABLES)
+     - --rings-size: Diámetro de los anillos.
+     - --rings-top: Desplazamiento vertical (negativo = hacia arriba, fuera del marco).
+     - --rings-right: Desplazamiento horizontal (negativo = hacia la derecha, fuera del marco).
+     - --rings-origin: Punto focal desde donde se expande/escala el Parallax.
+     ======================================================================== */
+  --rings-size: clamp(230px, 52%, 290px);
+  --rings-top: -65px;
+  --rings-right: -65px;
+  --rings-origin: 75% 25%;
 }
 
-.c-voluntariado-card__decor svg {
+.c-voluntariado-card__ring {
+  position: absolute;
+  width: var(--rings-size);
+  height: var(--rings-size);
+  top: var(--rings-top);
+  right: var(--rings-right);
+  transform-origin: var(--rings-origin);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.4s ease;
+}
+
+.c-voluntariado-card__ring svg {
   width: 100%;
   height: 100%;
+  fill: none;
+  isolation: isolate;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-miterlimit: 10;
+}
+
+.c-voluntariado-card__ring--0 svg {
+  stroke: #2DD4BF; /* Teal luminoso */
+  stroke-width: 24px;
+}
+
+.c-voluntariado-card__ring--1 svg {
+  stroke: #09A5B1; /* Teal medio institucional */
+  stroke-width: 36px;
+}
+
+.c-voluntariado-card__ring--2 svg {
+  stroke: #0F848F; /* Teal oscuro de contraste */
+  stroke-width: 48px;
+}
+
+/* Reacción interactiva al pasar el cursor sobre la tarjeta */
+.c-voluntariado-card:hover .c-voluntariado-card__ring--0 {
+  filter: drop-shadow(0 0 12px rgba(45, 212, 191, 0.35));
+}
+
+.c-voluntariado-card:hover .c-voluntariado-card__ring--1 {
+  filter: drop-shadow(0 0 16px rgba(9, 165, 177, 0.25));
+}
+
+/* ==========================================================================
+   CSS SCROLL-DRIVEN ANIMATION (SOPORTE MODERNO BASELINE CON VIEW-TIMELINE)
+   ========================================================================== */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .c-voluntariado-card {
+      view-timeline-name: --card-scroll;
+      view-timeline-axis: block;
+    }
+
+    @keyframes ring-parallax-0 {
+      from {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+      to {
+        transform: scale(1.08);
+        opacity: 0.5;
+      }
+    }
+
+    @keyframes ring-parallax-1 {
+      from {
+        transform: scale(0.82);
+        opacity: 0.6;
+      }
+      to {
+        transform: scale(1.14);
+        opacity: 0.32;
+      }
+    }
+
+    @keyframes ring-parallax-2 {
+      from {
+        transform: scale(0.78);
+        opacity: 0.4;
+      }
+      to {
+        transform: scale(1.20);
+        opacity: 0.15;
+      }
+    }
+
+    .c-voluntariado-card__ring--0 {
+      animation: ring-parallax-0 linear both;
+      animation-timeline: --card-scroll;
+      animation-range: entry 10% exit 90%;
+    }
+
+    .c-voluntariado-card__ring--1 {
+      animation: ring-parallax-1 linear both;
+      animation-timeline: --card-scroll;
+      animation-range: entry 10% exit 90%;
+    }
+
+    .c-voluntariado-card__ring--2 {
+      animation: ring-parallax-2 linear both;
+      animation-timeline: --card-scroll;
+      animation-range: entry 10% exit 90%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-voluntariado-card__ring {
+    animation: none !important;
+    transform: scale(1) !important;
+    opacity: 0.6 !important;
+    transition: none !important;
+  }
 }
 
 /* Multimedia en proporción 16:9 con marco oscuro */

@@ -113,17 +113,104 @@ export function initProyectosEmblematicos() {
   }
 
   // ==========================================================================
-  // 3. FILTRO INTERACTIVO DE INICIATIVAS ACADÉMICAS
+  // 3. SLIDER HORIZONTAL SWIPER Y FILTRO INTERACTIVO DE INICIATIVAS ACADÉMICAS
   // ==========================================================================
+  const academicosSliderEl = document.getElementById('academicos-slider');
   const filterBtns = document.querySelectorAll('.c-filter-btn');
-  const academicCards = document.querySelectorAll('.c-academico-card');
 
-  if (filterBtns.length > 0 && academicCards.length > 0) {
+  if (academicosSliderEl && typeof window.Swiper !== 'undefined') {
+    const wrapper = academicosSliderEl.querySelector('.swiper-wrapper');
+    // Guardar referencia de los 11 slides originales para filtrado dinámico
+    const originalSlides = Array.from(academicosSliderEl.querySelectorAll('.swiper-slide'));
+
+    const academicosSwiper = new window.Swiper(academicosSliderEl, {
+      slidesPerView: 1.15,
+      spaceBetween: 16,
+      grabCursor: true,
+      speed: 600,
+      loop: false,
+      watchOverflow: true,
+      navigation: {
+        prevEl: '.c-academicos__btn--prev',
+        nextEl: '.c-academicos__btn--next',
+      },
+      pagination: {
+        el: '.c-academicos__pagination',
+        clickable: true,
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 28,
+        },
+      },
+      a11y: {
+        prevSlideMessage: 'Iniciativa académica anterior',
+        nextSlideMessage: 'Iniciativa académica siguiente',
+      },
+    });
+
+    if (filterBtns.length > 0) {
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          // Actualizar estados visuales y accesibilidad
+          filterBtns.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+
+          // Filtrar slides
+          const filteredSlides = filter === 'all'
+            ? originalSlides
+            : originalSlides.filter((slide) => {
+                const card = slide.querySelector('.c-academico-card');
+                return card && card.getAttribute('data-category') === filter;
+              });
+
+          // Animación suave de transición visual
+          if (wrapper) {
+            wrapper.style.opacity = '0';
+            wrapper.style.transform = 'translateY(6px)';
+            wrapper.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+
+            setTimeout(() => {
+              wrapper.innerHTML = '';
+              filteredSlides.forEach((slide) => {
+                wrapper.appendChild(slide);
+              });
+
+              academicosSwiper.slideTo(0, 0);
+              academicosSwiper.update();
+
+              wrapper.style.opacity = '1';
+              wrapper.style.transform = 'translateY(0)';
+            }, 200);
+          }
+
+          // En mobile, scroll suave para centrar el botón activo
+          if (window.innerWidth <= 768) {
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+      });
+    }
+
+    window.academicosSwiperInstance = academicosSwiper;
+    console.log('✅ Swiper horizontal de Iniciativas Académicas inicializado.');
+  } else if (filterBtns.length > 0) {
+    // Fallback estándar en caso de que Swiper no esté disponible
+    const academicCards = document.querySelectorAll('.c-academico-card');
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.getAttribute('data-filter');
-
-        // Actualizar estados visuales y accesibilidad
         filterBtns.forEach((b) => {
           b.classList.remove('is-active');
           b.setAttribute('aria-selected', 'false');
@@ -131,27 +218,14 @@ export function initProyectosEmblematicos() {
         btn.classList.add('is-active');
         btn.setAttribute('aria-selected', 'true');
 
-        // Filtrar tarjetas
         academicCards.forEach((card) => {
           const cardCategory = card.getAttribute('data-category');
           if (filter === 'all' || cardCategory === filter) {
             card.classList.remove('is-hidden');
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(10px)';
-            requestAnimationFrame(() => {
-              card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            });
           } else {
             card.classList.add('is-hidden');
           }
         });
-
-        // En pantallas táctiles, hacer scroll suave para mantener el botón visible si es necesario
-        if (window.innerWidth <= 768) {
-          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        }
       });
     });
   }
