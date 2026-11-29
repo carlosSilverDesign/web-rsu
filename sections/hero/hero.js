@@ -37,7 +37,7 @@ export function initHero() {
   // ==========================================================================
   // PARALLAX SUAVE EN CAPAS DE FONDO CON EL SCROLL (Funciona en estático o slider)
   // ==========================================================================
-  const bgWraps = document.querySelectorAll('.c-hero-slide__bg-wrap');
+  const bgWraps = document.querySelectorAll('.c-hero-slider .c-hero-slide__bg-wrap');
   if (bgWraps.length > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ticking = false;
 
