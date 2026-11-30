@@ -286,11 +286,14 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .c-badge--teal {
   background-color: var(--color-primary-light);
   color: var(--color-primary-teal);
+  font-size: 0.65rem;
+  letter-spacing: 0.025em;
 }
 
 .c-badge--green {

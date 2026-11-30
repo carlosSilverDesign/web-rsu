@@ -965,7 +965,7 @@
 }
 
 .c-academico-card__body {
-  padding: var(--space-md);
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -979,7 +979,13 @@
 
 .c-academico-card__body .c-badge {
   align-self: flex-start;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 /* Titulares con mayor fuerza tipográfica (Lato Black 900) */
@@ -990,13 +996,18 @@
   color: var(--color-slate-dark, #1E293B);
   line-height: 1.3;
   margin-top: 0;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   letter-spacing: -0.01em;
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 @media (max-width: 580px) {
   .c-academico-card__title {
-    font-size: 1.08rem;
+    font-size: 1.05rem;
   }
 }
 
@@ -1005,7 +1016,6 @@
   line-height: 1.5;
   color: var(--color-text-secondary, #64748B);
   margin: 0;
-  margin-top: auto;
 }
 
 /* Soporte de tag rojo institucional si no se cargó globalmente */
