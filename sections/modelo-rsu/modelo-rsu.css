@@ -73,18 +73,25 @@
 /* Banner de fotografía del equipo debajo de c-rsu-intro */
 .c-rsu-team-banner {
   width: 100%;
-  margin-bottom: var(--space-4xl);
-}
-
-.c-rsu-intro__photo {
-  width: 100%;
-  height: 480px;
-  max-height: 520px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  max-width: 1280px;
+  margin: 0 auto var(--space-4xl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
   border-radius: var(--radius-card-lg);
   border: 1px solid var(--color-border-default);
   box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.c-rsu-intro__photo {
+  display: block;
+  width: 100%;
+  height: 480px;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-card-lg);
 }
 
 /* ==========================================================================
@@ -483,6 +490,10 @@
   .c-modelo-rsu {
     padding-top: var(--space-3xl);
     padding-bottom: var(--space-3xl);
+  }
+
+  .c-rsu-intro__photo {
+    height: 220px;
   }
 
   .c-policies-banner {
