@@ -18,9 +18,6 @@
     href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Roboto:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap"
     rel="stylesheet">
 
-  <!-- Swiper v11 (Carruseles y Sliders) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-
   <!-- Hojas de Estilo Base y Globales -->
   <link rel="stylesheet" href="assets/css/variables.css">
   <link rel="stylesheet" href="assets/css/reset.css">
@@ -598,36 +595,10 @@
         <div id="biciwiener" class="c-biciwiener-block c-card c-transition-in">
           <div class="c-biciwiener-block__grid">
 
-            <!-- Galería 16:9 con Auto-Slide y Transición Suave (Crossfade) -->
-            <div class="c-biciwiener-gallery swiper js-biciwiener-gallery-swiper"
-              aria-label="Galería Campaña Biciwiener">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                  <div class="c-img-placeholder c-biciwiener-photo"
-                    data-placeholder-label="Fotografía: Campaña de Movilidad Sostenible Biciwiener en ruta">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                      <circle cx="5.5" cy="17.5" r="3.5"></circle>
-                      <circle cx="18.5" cy="17.5" r="3.5"></circle>
-                      <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h4"></path>
-                    </svg>
-                    <span class="c-biciwiener-photo__title">Foto 1: Campaña Biciwiener</span>
-                    <span class="c-biciwiener-photo__sub">Movilidad no motorizada en campus</span>
-                  </div>
-                </div>
-                <div class="swiper-slide">
-                  <div class="c-img-placeholder c-biciwiener-photo"
-                    data-placeholder-label="Fotografía: Red de Estacionamientos Seguros de Bicicletas y Scooters">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                      <polyline points="21 15 16 10 5 21"></polyline>
-                    </svg>
-                    <span class="c-biciwiener-photo__title">Foto 2: Estacionamientos Seguros</span>
-                    <span class="c-biciwiener-photo__sub">Zona equipada y vigilada para ciclistas</span>
-                  </div>
-                </div>
-              </div>
-              <div class="swiper-pagination js-biciwiener-pagination c-gallery-pagination"></div>
+            <!-- Imagen 16:9 de Campaña Biciwiener -->
+            <div class="c-biciwiener-gallery">
+              <img src="assets/images/campus-sostenible/Biciwiener.jpg" alt="Campaña de Movilidad Sostenible Biciwiener"
+                class="c-biciwiener-gallery__img" width="960" height="540" loading="lazy" decoding="async">
             </div>
 
             <!-- Contenido Informativo de Biciwiener -->
@@ -679,24 +650,24 @@
           <!-- Capa de Anillos SVG enmascarados con efecto Parallax concéntrico estilo ANZSOG (Superior Derecha) -->
           <div class="c-carbon-banner__rings-wrap" aria-hidden="true">
             <div class="c-carbon-banner__ring c-carbon-banner__ring--0 c-parallax c-parallax--rings"
-                 data-scale-start="0.85" data-scale-end="1.08"
-                 data-opacity-start="0.85" data-opacity-end="0.5">
+              data-scale-start="0.85" data-scale-end="1.08" data-opacity-start="0.85" data-opacity-end="0.5">
               <svg viewBox="0 0 1900 1900">
-                <path d="M1422.5,1137.6c32.6-24.7,62.8-78.3,66.9-119.1l35.3-343.6c4.2-40.8-20.7-92-55.3-113.9l-294.4-186.6c-34.6-21.9-94-27.5-132.1-12.3l-409.7,162.9c-38.1,15.1-89.1,54.5-113.5,87.4l-252.4,341.4c-24.4,32.9-31.4,90.8-15.7,128.6l113.2,272c15.7,37.8,61.7,73.9,102.2,80.2l394.8,61.2c40.5,6.3,100.3-8.8,132.9-33.6l427.8-324.4h0Z" />
+                <path
+                  d="M1422.5,1137.6c32.6-24.7,62.8-78.3,66.9-119.1l35.3-343.6c4.2-40.8-20.7-92-55.3-113.9l-294.4-186.6c-34.6-21.9-94-27.5-132.1-12.3l-409.7,162.9c-38.1,15.1-89.1,54.5-113.5,87.4l-252.4,341.4c-24.4,32.9-31.4,90.8-15.7,128.6l113.2,272c15.7,37.8,61.7,73.9,102.2,80.2l394.8,61.2c40.5,6.3,100.3-8.8,132.9-33.6l427.8-324.4h0Z" />
               </svg>
             </div>
             <div class="c-carbon-banner__ring c-carbon-banner__ring--1 c-parallax c-parallax--rings"
-                 data-scale-start="0.82" data-scale-end="1.14"
-                 data-opacity-start="0.6" data-opacity-end="0.32">
+              data-scale-start="0.82" data-scale-end="1.14" data-opacity-start="0.6" data-opacity-end="0.32">
               <svg viewBox="0 0 1900 1900">
-                <path d="M1607.4,1131.7c53.4-41.1,89.6-129.4,80.5-196.2l-39.7-290.2c-9.1-66.8-61.9-152.9-117.3-191.3l-253.7-175.9c-55.4-38.4-153.1-52.5-217.1-31.3l-386.8,128c-64,21.2-152.3,80.3-196.3,131.4l-280.2,325.7c-43.9,51.1-72.2,147.5-62.7,214.3l22.8,160.9c9.5,66.7,55.5,161,102.4,209.4l68.2,70.5c46.9,48.5,139.5,97.6,205.9,109.2l122.8,21.5c66.4,11.6,173.8,6.3,238.7-11.9l31.3-8.8c64.9-18.2,122.1-35.9,127.2-39.4,5-3.5,52.8-39.9,106.2-81.1l447.8-345h0Z" />
+                <path
+                  d="M1607.4,1131.7c53.4-41.1,89.6-129.4,80.5-196.2l-39.7-290.2c-9.1-66.8-61.9-152.9-117.3-191.3l-253.7-175.9c-55.4-38.4-153.1-52.5-217.1-31.3l-386.8,128c-64,21.2-152.3,80.3-196.3,131.4l-280.2,325.7c-43.9,51.1-72.2,147.5-62.7,214.3l22.8,160.9c9.5,66.7,55.5,161,102.4,209.4l68.2,70.5c46.9,48.5,139.5,97.6,205.9,109.2l122.8,21.5c66.4,11.6,173.8,6.3,238.7-11.9l31.3-8.8c64.9-18.2,122.1-35.9,127.2-39.4,5-3.5,52.8-39.9,106.2-81.1l447.8-345h0Z" />
               </svg>
             </div>
             <div class="c-carbon-banner__ring c-carbon-banner__ring--2 c-parallax c-parallax--rings"
-                 data-scale-start="0.78" data-scale-end="1.20"
-                 data-opacity-start="0.4" data-opacity-end="0.15">
+              data-scale-start="0.78" data-scale-end="1.20" data-opacity-start="0.4" data-opacity-end="0.15">
               <svg viewBox="0 0 1900 1900">
-                <path d="M1792.6,1126.15c74.03-57.69,109.74-177.55,79.39-266.35l-85.97-251.4c-30.37-88.81-116.8-207.32-192.08-263.38l-216.26-161.03c-75.28-56.04-210.85-81.34-301.27-56.19l-362.11,100.73c-90.42,25.15-217.56,101.14-282.52,168.88l-302.82,315.71c-64.97,67.74-115.19,199.88-111.59,293.67l9.39,245.35c3.6,93.79,67.54,217.14,142.11,274.13l127.57,97.5c74.57,56.98,211.03,117.92,303.24,135.4l92.09,17.45c92.21,17.48,232.41-9.46,311.57-59.88l28.02-17.84c79.16-50.43,204.5-138.89,278.53-196.58l482.74-376.2-.04.04Z" />
+                <path
+                  d="M1792.6,1126.15c74.03-57.69,109.74-177.55,79.39-266.35l-85.97-251.4c-30.37-88.81-116.8-207.32-192.08-263.38l-216.26-161.03c-75.28-56.04-210.85-81.34-301.27-56.19l-362.11,100.73c-90.42,25.15-217.56,101.14-282.52,168.88l-302.82,315.71c-64.97,67.74-115.19,199.88-111.59,293.67l9.39,245.35c3.6,93.79,67.54,217.14,142.11,274.13l127.57,97.5c74.57,56.98,211.03,117.92,303.24,135.4l92.09,17.45c92.21,17.48,232.41-9.46,311.57-59.88l28.02-17.84c79.16-50.43,204.5-138.89,278.53-196.58l482.74-376.2-.04.04Z" />
               </svg>
             </div>
           </div>
@@ -736,7 +707,8 @@
             <!-- Columna Visual: Logo Huella de Carbono Perú 1era Estrella -->
             <div class="c-carbon-banner__badge-col">
               <div class="c-carbon-badge-card">
-                <div class="c-img-placeholder c-carbon-logo-photo"
+                <img class="c-carbon-logo-photo" src="/assets/images/campus-sostenible/HC_ESTRELLA_1.png" alt="">
+                <!-- <div class="c-img-placeholder c-carbon-logo-photo"
                   data-placeholder-label="Fotografía / Logo Oficial Huella de Carbono Perú - 1 Estrella MINAM">
                   <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#2EE5F0" stroke-width="2"
                     aria-hidden="true">
@@ -747,7 +719,7 @@
                   <span class="c-carbon-logo-photo__star">1ERA ESTRELLA</span>
                   <span class="c-carbon-logo-photo__name">Huella de Carbono Perú</span>
                   <span class="c-carbon-logo-photo__auth">Ministerio del Ambiente (MINAM)</span>
-                </div>
+                </div> -->
               </div>
             </div>
 
@@ -893,9 +865,8 @@
     </div>
   </footer>
 
-  <!-- Scripts: Lenis (Smooth Scroll), Swiper v11 y Orquestador Modular ES6 -->
+  <!-- Scripts: Lenis (Smooth Scroll) y Orquestador Modular ES6 -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script type="module" src="assets/js/main.js"></script>
 </body>
 
