@@ -19,23 +19,28 @@ export function initRingsParallax(container = document) {
   if (ringElements.length === 0) return;
 
   const ringItems = ringElements.map(el => {
-    const parentContainer = el.closest('.c-card, .c-carbon-banner, .c-huella-wiener, .c-voluntariado-card') || el.parentElement;
+    const parentContainer = el.closest('.c-card, .c-carbon-banner, .c-huella-wiener, .c-voluntariado-card, .c-rsu-team-banner') || el.parentElement;
+    const parseOpt = (val, fallback) => (val !== undefined && val !== '' ? parseFloat(val) : fallback);
     return {
       el,
       parentContainer,
-      scaleStart: parseFloat(el.dataset.scaleStart) || 0.85,
-      scaleEnd: parseFloat(el.dataset.scaleEnd) || 1.12,
-      opacityStart: parseFloat(el.dataset.opacityStart) || 0.85,
-      opacityEnd: parseFloat(el.dataset.opacityEnd) || 0.4,
+      scaleStart: parseOpt(el.dataset.scaleStart, 0.85),
+      scaleEnd: parseOpt(el.dataset.scaleEnd, 1.12),
+      translateXStart: parseOpt(el.dataset.translateXStart, 0),
+      translateXEnd: parseOpt(el.dataset.translateXEnd, 0),
+      translateYStart: parseOpt(el.dataset.translateYStart, 0),
+      translateYEnd: parseOpt(el.dataset.translateYEnd, 0),
+      opacityStart: parseOpt(el.dataset.opacityStart, 0.85),
+      opacityEnd: parseOpt(el.dataset.opacityEnd, 0.4),
       willChangeActive: false
     };
   });
 
   let frameTick = 0;
 
-  const updateRings = (scrollY) => {
+  const updateRings = (scrollY, force = false) => {
     frameTick++;
-    if (frameTick % 2 !== 0) return; // Optimización de tasa de refresco a 30-60fps
+    if (!force && frameTick % 2 !== 0) return; // Optimización de tasa de refresco a 30-60fps
 
     const vh = window.innerHeight;
 
@@ -57,9 +62,11 @@ export function initRingsParallax(container = document) {
       // Progreso normalizado de 0 a 1 conforme el bloque cruza el viewport
       const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
       const scale = item.scaleStart + (item.scaleEnd - item.scaleStart) * progress;
+      const translateX = item.translateXStart + (item.translateXEnd - item.translateXStart) * progress;
+      const translateY = item.translateYStart + (item.translateYEnd - item.translateYStart) * progress;
       const opacity = item.opacityStart + (item.opacityEnd - item.opacityStart) * progress;
 
-      item.el.style.transform = `scale(${scale.toFixed(4)})`;
+      item.el.style.transform = `translate3d(${translateX.toFixed(2)}px, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
       item.el.style.opacity = opacity.toFixed(4);
     });
   };
@@ -72,5 +79,5 @@ export function initRingsParallax(container = document) {
   }
 
   // Ejecución inicial para fijar coordenadas iniciales
-  updateRings(window.scrollY);
+  updateRings(window.scrollY, true);
 }

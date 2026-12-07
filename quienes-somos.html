@@ -425,11 +425,35 @@
             </div>
           </div>
 
-          <!-- Fotografía de la Dirección de Responsabilidad Social (posicionada debajo de c-rsu-intro) -->
+          <!-- Banner multicapa de la Dirección de Responsabilidad Social (posicionada debajo de c-rsu-intro) -->
           <div class="c-rsu-team-banner c-transition-in">
-            <img src="assets/images/quienes-somos/Direc_RS.jpg"
+            <!-- Capa 1 (Fondo): Escena base sin animación -->
+            <img src="assets/images/quienes-somos/background-banner-rsu.png"
+              alt="Fondo de atención comunitaria de la Dirección de Responsabilidad Social - Universidad Norbert Wiener"
+              class="c-rsu-team-banner__layer c-rsu-team-banner__bg" width="1280" height="520">
+
+            <!-- Capa 2 (Intermedia): Patrones SVG laterales con movimiento y escala suaves al scroll -->
+            <div class="c-rsu-team-banner__patterns-wrap" aria-hidden="true">
+              <div class="c-rsu-team-banner__pattern c-rsu-team-banner__pattern--left c-parallax c-parallax--rings"
+                data-scale-start="0.86" data-scale-end="1.18"
+                data-translate-x-start="14" data-translate-x-end="-14"
+                data-translate-y-start="26" data-translate-y-end="-26"
+                data-opacity-start="1" data-opacity-end="1">
+                <img src="assets/images/quienes-somos/pattern-l.svg" alt="" width="304" height="302">
+              </div>
+              <div class="c-rsu-team-banner__pattern c-rsu-team-banner__pattern--right c-parallax c-parallax--rings"
+                data-scale-start="0.86" data-scale-end="1.18"
+                data-translate-x-start="-14" data-translate-x-end="14"
+                data-translate-y-start="26" data-translate-y-end="-26"
+                data-opacity-start="1" data-opacity-end="1">
+                <img src="assets/images/quienes-somos/pattern-r.svg" alt="" width="304" height="302">
+              </div>
+            </div>
+
+            <!-- Capa 3 (Frente): Personas en PNG recortado encima de todo, sin animación -->
+            <img src="assets/images/quienes-somos/banner-personas-rsu.png"
               alt="Equipo y atención comunitaria de la Dirección de Responsabilidad Social - Universidad Norbert Wiener"
-              class="c-rsu-intro__photo" width="1280" height="520">
+              class="c-rsu-team-banner__layer c-rsu-team-banner__people" width="1280" height="520">
           </div>
 
           <!-- ====================================================================

@@ -11,6 +11,7 @@
   background-color: #FFFFFF;
   position: relative;
   overflow: hidden;
+  overflow: clip; /* Evita crear un scroll container que bloquee CSS view-timeline */
   padding-top: var(--space-4xl);
   padding-bottom: var(--space-4xl);
 }
@@ -70,28 +71,121 @@
   text-align: left;
 }
 
-/* Banner de fotografía del equipo debajo de c-rsu-intro */
+/* Banner multicapa del equipo debajo de c-rsu-intro */
 .c-rsu-team-banner {
+  position: relative;
   width: 100%;
   max-width: 1280px;
+  height: 480px;
+  max-height: 520px;
   margin: 0 auto var(--space-4xl);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   border-radius: var(--radius-card-lg);
   border: 1px solid var(--color-border-default);
   box-shadow: var(--shadow-md);
   overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
 }
 
-.c-rsu-intro__photo {
+/* Capas de imagen base y personas (estáticas, alineadas pixel a pixel) */
+.c-rsu-team-banner__layer {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: 480px;
-  max-height: 520px;
+  height: 100%;
   object-fit: cover;
   object-position: center;
-  border-radius: var(--radius-card-lg);
+  user-select: none;
+}
+
+/* Capa 1: Fondo al final de todo */
+.c-rsu-team-banner__bg {
+  z-index: 1;
+}
+
+/* Capa 2: Patrones SVG laterales con margen de 50px respecto al borde del banner */
+.c-rsu-team-banner__patterns-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.c-rsu-team-banner__pattern {
+  height: 44%;
+  aspect-ratio: 304 / 302;
+  flex-shrink: 0;
+  transform-origin: center center;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.c-rsu-team-banner__pattern img,
+.c-rsu-team-banner__pattern svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Capa 3: Personas en PNG encima de todo, sin animación */
+.c-rsu-team-banner__people {
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* CSS Scroll-Driven Animations nativas (View Timeline) — mismo patrón que Huella Wiener */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .c-rsu-team-banner {
+      view-timeline-name: --rsu-banner-scroll;
+      view-timeline-axis: block;
+    }
+
+    .c-rsu-team-banner__pattern--left {
+      animation: rsu-banner-pattern-left linear both;
+      animation-timeline: --rsu-banner-scroll;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .c-rsu-team-banner__pattern--right {
+      animation: rsu-banner-pattern-right linear both;
+      animation-timeline: --rsu-banner-scroll;
+      animation-range: entry 0% exit 100%;
+    }
+
+    @keyframes rsu-banner-pattern-left {
+      from {
+        transform: translate3d(14px, 26px, 0) scale(0.86);
+      }
+      to {
+        transform: translate3d(-14px, -26px, 0) scale(1.18);
+      }
+    }
+
+    @keyframes rsu-banner-pattern-right {
+      from {
+        transform: translate3d(-14px, 26px, 0) scale(0.86);
+      }
+      to {
+        transform: translate3d(14px, -26px, 0) scale(1.18);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-rsu-team-banner__pattern {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -466,8 +560,12 @@
     flex: 1 1 100%;
   }
 
-  .c-rsu-intro__photo {
+  .c-rsu-team-banner {
     height: 280px;
+  }
+
+  .c-rsu-team-banner__patterns-wrap {
+    padding: 0 32px;
   }
 
   .c-modelo-header-row {
@@ -492,8 +590,12 @@
     padding-bottom: var(--space-3xl);
   }
 
-  .c-rsu-intro__photo {
+  .c-rsu-team-banner {
     height: 220px;
+  }
+
+  .c-rsu-team-banner__patterns-wrap {
+    padding: 0 18px;
   }
 
   .c-policies-banner {
