@@ -119,12 +119,12 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-height: 230px;
+  min-height: 270px;
   gap: var(--space-md);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   transition: transform var(--duration-fast, 0.25s) ease,
-              box-shadow var(--duration-fast, 0.25s) ease,
-              border-color var(--duration-fast, 0.25s) ease;
+    box-shadow var(--duration-fast, 0.25s) ease,
+    border-color var(--duration-fast, 0.25s) ease;
 }
 
 @media (max-width: 580px) {
@@ -140,59 +140,45 @@
   border-color: var(--color-primary-teal, #0F848F);
 }
 
-/* Espacio ampliado para icono / SVG animado */
+/* Espacio ampliado para icono SVG ilustrado sin fondo */
 .c-area-card__icon {
-  width: 88px;
-  height: 88px;
-  border-radius: 22px;
+  width: 124px;
+  height: 124px;
+  border-radius: 0;
+  background-color: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   margin-bottom: 4px;
-  transition: transform var(--duration-fast, 0.25s) ease,
-              box-shadow var(--duration-fast, 0.25s) ease;
+  transition: transform var(--duration-fast, 0.25s) ease;
 }
 
 .c-area-card:hover .c-area-card__icon {
   transform: scale(1.06);
 }
 
-.c-area-card__icon svg {
-  width: 48px;
-  height: 48px;
+.c-area-card__icon svg,
+.c-area-card__icon img,
+.c-area-card__icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 @media (max-width: 580px) {
   .c-area-card__icon {
-    width: 76px;
-    height: 76px;
-    border-radius: 18px;
-  }
-  .c-area-card__icon svg {
-    width: 40px;
-    height: 40px;
+    width: 96px;
+    height: 96px;
   }
 }
 
-.c-area-card__icon--teal {
-  background-color: rgba(15, 132, 143, 0.1);
-  color: var(--color-primary-teal, #0F848F);
-}
-
-.c-area-card__icon--blue {
-  background-color: rgba(2, 132, 199, 0.1);
-  color: #0284C7;
-}
-
-.c-area-card__icon--orange {
-  background-color: rgba(234, 88, 12, 0.1);
-  color: #EA580C;
-}
-
+.c-area-card__icon--teal,
+.c-area-card__icon--blue,
+.c-area-card__icon--orange,
 .c-area-card__icon--green {
-  background-color: rgba(22, 163, 74, 0.1);
-  color: #16A34A;
+  background-color: transparent;
 }
 
 .c-area-card__name {
@@ -286,6 +272,7 @@
     width: 38px;
     height: 38px;
   }
+
   .c-slider-btn svg {
     width: 18px;
     height: 18px;
@@ -352,7 +339,7 @@
   opacity: var(--proyecto-peek-opacity, 0.35);
   transform: scale(var(--proyecto-peek-scale, 0.985));
   transition: opacity var(--proyecto-fade-duration, 0.4s) var(--proyecto-fade-easing),
-              transform var(--proyecto-fade-duration, 0.4s) var(--proyecto-fade-easing);
+    transform var(--proyecto-fade-duration, 0.4s) var(--proyecto-fade-easing);
   cursor: pointer;
   position: relative;
 }
@@ -376,7 +363,7 @@
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
   transition: box-shadow var(--duration-normal, 0.3s) ease,
-              border-color var(--duration-normal, 0.3s) ease;
+    border-color var(--duration-normal, 0.3s) ease;
   height: 100%;
 }
 
@@ -567,7 +554,8 @@
 .c-academicos-intro {
   display: flex;
   justify-content: space-between;
-  align-items: center; /* Title y Subtitle centrados verticalmente */
+  align-items: center;
+  /* Title y Subtitle centrados verticalmente */
   gap: var(--space-3xl);
   margin-bottom: var(--space-lg);
   background: transparent;
@@ -588,7 +576,8 @@
 
 .c-academicos-title {
   display: flex;
-  flex-direction: column; /* Texto negro arriba, texto personalizado abajo */
+  flex-direction: column;
+  /* Texto negro arriba, texto personalizado abajo */
   gap: 2px;
   margin: 0;
   text-align: left;
@@ -666,7 +655,8 @@
 }
 
 .c-academicos-featured-callout__text {
-  font-size: clamp(1.12rem, 1.4vw, 1.28rem); /* Mayor tamaño de texto */
+  font-size: clamp(1.12rem, 1.4vw, 1.28rem);
+  /* Mayor tamaño de texto */
   line-height: 1.65;
   color: var(--color-slate-dark, #1E293B);
   font-weight: 500;
@@ -844,7 +834,8 @@
   }
 
   .c-academicos__nav {
-    display: none; /* En mobile el usuario navega fluidamente por touch swipe */
+    display: none;
+    /* En mobile el usuario navega fluidamente por touch swipe */
   }
 }
 
@@ -892,9 +883,11 @@
   height: 100%;
   background-color: var(--color-card-bg, #FFFFFF);
   border: 1px solid var(--color-border, #E2E8F0);
-  border-radius: 14px; /* Aumento del borde redondeado */
+  border-radius: 14px;
+  /* Aumento del borde redondeado */
   overflow: hidden;
-  cursor: default; /* No son clickeables */
+  cursor: default;
+  /* No son clickeables */
   transition: transform var(--duration-hover, 0.2s) ease, box-shadow var(--duration-hover, 0.2s) ease, border-color var(--duration-hover, 0.2s) ease;
 }
 
@@ -991,7 +984,7 @@
 /* Titulares con mayor fuerza tipográfica (Lato Black 900) */
 .c-academico-card__title {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 900;
   color: var(--color-slate-dark, #1E293B);
   line-height: 1.3;

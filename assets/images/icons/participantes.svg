@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 120 120" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;">
+    <g transform="matrix(1,0,0,1,-195.782239,-481.79632)">
+        <g>
+            <g transform="matrix(1.043478,0,0,0.991736,-529.435153,275.515328)">
+                <rect x="695" y="208" width="115" height="121" style="fill:none;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,-196.701394,126.95149)">
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M186.125,203.333C186.125,207.476 182.599,210.833 178.25,210.833C173.901,210.833 170.375,207.476 170.375,203.333C170.375,199.191 173.901,195.833 178.25,195.833C182.599,195.833 186.125,199.191 186.125,203.333Z" style="fill:none;fill-rule:nonzero;stroke:rgb(235,235,235);stroke-width:4px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M160.75,238.333C160.75,225 167.75,218.333 178.25,218.333C181.75,218.333 185.25,219.167 187.875,220.833" style="fill:none;fill-rule:nonzero;stroke:rgb(235,235,235);stroke-width:4px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M245.625,203.333C245.625,207.476 242.099,210.833 237.75,210.833C233.401,210.833 229.875,207.476 229.875,203.333C229.875,199.191 233.401,195.833 237.75,195.833C242.099,195.833 245.625,199.191 245.625,203.333Z" style="fill:none;fill-rule:nonzero;stroke:rgb(235,235,235);stroke-width:4px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M255.25,238.333C255.25,225 248.25,218.333 237.75,218.333C234.25,218.333 230.75,219.167 228.125,220.833" style="fill:none;fill-rule:nonzero;stroke:rgb(235,235,235);stroke-width:4px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M218.5,195C218.5,200.523 213.799,205 208,205C202.201,205 197.5,200.523 197.5,195C197.5,189.477 202.201,185 208,185C213.799,185 218.5,189.477 218.5,195Z" style="fill:none;fill-rule:nonzero;stroke:rgb(235,235,235);stroke-width:4px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M185.25,238.333C185.25,220 195.75,211.667 208,211.667C220.25,211.667 230.75,220 230.75,238.333L185.25,238.333Z" style="fill:none;fill-rule:nonzero;stroke:rgb(7,200,204);stroke-width:5px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M197.5,169.167L197.5,174.167C202.75,177.5 213.25,177.5 218.5,174.167L218.5,169.167" style="fill:rgb(7,200,204);fill-rule:nonzero;stroke:rgb(7,200,204);stroke-width:5px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,217.01183)">
+                    <path d="M208,153.333L232.5,163.333L208,173.333L183.5,163.333L208,153.333Z" style="fill:none;fill-rule:nonzero;stroke:rgb(235,235,235);stroke-width:4px;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M178.25,232.917C179.941,232.917 181.312,231.611 181.312,230C181.312,228.389 179.941,227.083 178.25,227.083C176.559,227.083 175.188,228.389 175.188,230C175.188,231.611 176.559,232.917 178.25,232.917Z" style="fill:rgb(7,200,204);fill-rule:nonzero;"/>
+                </g>
+                <g transform="matrix(1,0,0,1,244.483632,219.01183)">
+                    <path d="M237.75,232.917C239.441,232.917 240.812,231.611 240.812,230C240.812,228.389 239.441,227.083 237.75,227.083C236.059,227.083 234.688,228.389 234.688,230C234.688,231.611 236.059,232.917 237.75,232.917Z" style="fill:rgb(7,200,204);fill-rule:nonzero;"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

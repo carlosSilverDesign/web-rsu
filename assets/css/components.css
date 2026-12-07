@@ -229,12 +229,32 @@
 }
 
 .c-section-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-title-test);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: var(--title-test-weight, 600);
   color: var(--color-text-dark);
-  line-height: var(--line-height-snug);
+  line-height: var(--title-test-line-height, 1.08);
   margin-bottom: var(--space-md);
+}
+
+/* Prueba temporal de Founders Grotesk solo dentro de <main> (no afecta navbar ni .c-dropdown-list__item)
+   Nota: .c-text-emphasis conserva Source Serif 4 sin cambios */
+main :is(.c-section-title,
+  .c-subheading-title,
+  .c-hero-slide__title,
+  .c-academicos-title__black,
+  [class$="-title"],
+  [class*="-title "]):not(.c-dropdown-list__item *) {
+  font-family: var(--font-title-test) !important;
+  font-weight: var(--title-test-weight, 600) !important;
+  line-height: var(--title-test-line-height, 1.06) !important;
+}
+
+main :is([class$="__title"],
+  [class*="__title "]):not(.c-hero-slide__title):not(.c-dropdown-list__item *) {
+  font-family: var(--font-title-test) !important;
+  font-weight: var(--card-title-test-weight, 600) !important;
+  line-height: var(--card-title-test-line-height, 1.15) !important;
 }
 
 /* Segunda parte enfatizada: Tipografía Source Serif 4 (500 Italic) en Teal */

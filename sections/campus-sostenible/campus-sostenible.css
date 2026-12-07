@@ -140,7 +140,7 @@
 }
 
 .c-campaign-card--simple .c-campaign-card__header {
-  padding: 0 0 14px 0;
+  padding: 0 0 8px 0;
   min-height: 54px;
   display: flex;
   align-items: center;
@@ -150,7 +150,7 @@
 
 .c-campaign-card--simple .c-campaign-card__title {
   font-family: var(--font-heading, "Lato", sans-serif);
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: #16202E !important;
   line-height: 1.35;
@@ -308,7 +308,8 @@
 .c-campaign-card {
   display: flex;
   flex-direction: column;
-  background-color: #07324A; /* Fondo sólido oscuro oficial */
+  background-color: #07324A;
+  /* Fondo sólido oscuro oficial */
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   overflow: hidden;
@@ -511,7 +512,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden; /* Enmascara y corta los anillos con el border-radius del banner */
+  overflow: hidden;
+  /* Enmascara y corta los anillos con el border-radius del banner */
   z-index: 1;
 
   /* Controles de posición y escala (Superior Derecha) */
@@ -531,7 +533,7 @@
   pointer-events: none;
   will-change: transform, opacity;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.4s ease;
+    opacity 0.4s ease;
 }
 
 .c-carbon-banner__ring svg {
@@ -545,17 +547,20 @@
 }
 
 .c-carbon-banner__ring--0 svg {
-  stroke: #2EE5F0; /* Cian brillante MINAM */
+  stroke: #2EE5F0;
+  /* Cian brillante MINAM */
   stroke-width: 24px;
 }
 
 .c-carbon-banner__ring--1 svg {
-  stroke: #09A5B1; /* Teal medio institucional */
+  stroke: #09A5B1;
+  /* Teal medio institucional */
   stroke-width: 36px;
 }
 
 .c-carbon-banner__ring--2 svg {
-  stroke: #0F848F; /* Teal oscuro de contraste */
+  stroke: #0F848F;
+  /* Teal oscuro de contraste */
   stroke-width: 48px;
 }
 
@@ -586,16 +591,39 @@
     }
 
     @keyframes carbon-parallax-0 {
-      from { transform: scale(0.85); opacity: 0.85; }
-      to { transform: scale(1.08); opacity: 0.5; }
+      from {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+
+      to {
+        transform: scale(1.08);
+        opacity: 0.5;
+      }
     }
+
     @keyframes carbon-parallax-1 {
-      from { transform: scale(0.82); opacity: 0.6; }
-      to { transform: scale(1.14); opacity: 0.32; }
+      from {
+        transform: scale(0.82);
+        opacity: 0.6;
+      }
+
+      to {
+        transform: scale(1.14);
+        opacity: 0.32;
+      }
     }
+
     @keyframes carbon-parallax-2 {
-      from { transform: scale(0.78); opacity: 0.4; }
-      to { transform: scale(1.20); opacity: 0.15; }
+      from {
+        transform: scale(0.78);
+        opacity: 0.4;
+      }
+
+      to {
+        transform: scale(1.20);
+        opacity: 0.15;
+      }
     }
   }
 }

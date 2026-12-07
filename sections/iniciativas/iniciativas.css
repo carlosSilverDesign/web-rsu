@@ -23,7 +23,7 @@
 .c-iniciativas__lead {
   font-family: var(--font-heading);
   font-size: clamp(1.35rem, 2.25vw, 1.85rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.32;
   color: var(--color-text-dark);
   margin-bottom: var(--space-md);
@@ -52,14 +52,15 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 32px 24px;
+  padding: 28px 24px 28px;
+  min-height: 276px;
   background-color: var(--color-bg-card);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-card);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
   transition: transform var(--duration-hover) var(--ease-in-out-quad),
-              box-shadow var(--duration-hover) var(--ease-in-out-quad),
-              border-color var(--duration-hover) var(--ease-in-out-quad);
+    box-shadow var(--duration-hover) var(--ease-in-out-quad),
+    border-color var(--duration-hover) var(--ease-in-out-quad);
 }
 
 .c-iniciativa-card:hover {
@@ -74,51 +75,48 @@
 .c-iniciativa-card__icon-wrap {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 14px;
-  margin-bottom: var(--space-lg);
+  justify-content: flex-start;
+  width: 104px;
+  height: 104px;
+  background-color: transparent;
+  border-radius: 0;
+  margin-bottom: var(--space-md);
   flex-shrink: 0;
   transition: transform var(--duration-hover) var(--ease-out-cubic);
 }
 
+.c-iniciativa-card__icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .c-iniciativa-card:hover .c-iniciativa-card__icon-wrap {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
-/* Variantes cromáticas corporativas (Design.md) */
-.c-iniciativa-card__icon-wrap--teal {
-  background-color: var(--color-primary-light);
-  color: var(--color-primary-teal);
-}
-
-.c-iniciativa-card__icon-wrap--blue {
-  background-color: var(--color-info-light);
-  color: var(--color-info);
-}
-
-.c-iniciativa-card__icon-wrap--orange {
-  background-color: var(--color-warning-light);
-  color: var(--color-orange);
-}
-
+/* Variantes cromáticas corporativas sin fondo (iconos ilustrados propios) */
+.c-iniciativa-card__icon-wrap--teal,
+.c-iniciativa-card__icon-wrap--blue,
+.c-iniciativa-card__icon-wrap--orange,
 .c-iniciativa-card__icon-wrap--green {
-  background-color: var(--color-success-light);
-  color: var(--color-success);
+  background-color: transparent;
 }
 
 /* ==========================================================================
    4. TÍTULO Y BOTÓN DE ACCIÓN ("VER MÁS")
    ========================================================================== */
 .c-iniciativa-card__title {
-  font-family: var(--font-heading);
-  font-size: 1.125rem; /* 18px */
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-title-test);
+  font-size: 1.375rem;
+  /* 22px */
+  font-weight: var(--card-title-test-weight, 600);
   color: var(--color-text-dark);
-  line-height: 1.35;
+  line-height: var(--card-title-test-line-height, 1.15);
   margin-bottom: var(--space-xl);
-  min-height: 48px; /* Altura homogénea para alineación de los 4 botones */
+  min-height: 52px;
+  /* Altura homogénea para alineación de los 4 botones */
 }
 
 .c-iniciativa-card__btn {
@@ -164,6 +162,12 @@
 
   .c-iniciativa-card {
     padding: 24px 20px;
+    min-height: auto;
+  }
+
+  .c-iniciativa-card__icon-wrap {
+    width: 84px;
+    height: 84px;
   }
 
   .c-iniciativa-card__btn {

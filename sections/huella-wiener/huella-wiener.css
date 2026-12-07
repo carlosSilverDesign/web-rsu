@@ -172,7 +172,8 @@
 .c-stat-card {
   display: flex;
   flex-direction: column;
-  padding: 36px 26px;
+  padding: 30px 26px 32px;
+  min-height: 320px;
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-card);
@@ -191,24 +192,30 @@
   box-shadow: 0 16px 36px -4px rgba(15, 132, 143, 0.28);
 }
 
-/* Icono Vectorial en Contenedor */
+/* Icono Vectorial sin fondo (icono ilustrado propio) */
 .c-stat-card__icon-wrap {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 14px;
-  background-color: rgba(15, 132, 143, 0.2);
-  border: 1px solid rgba(46, 229, 240, 0.25);
-  color: #2EE5F0;
-  margin-bottom: var(--space-lg);
+  justify-content: flex-start;
+  width: 104px;
+  height: 104px;
+  border-radius: 0;
+  background-color: transparent;
+  border: none;
+  margin-bottom: var(--space-md);
   flex-shrink: 0;
   transition: transform var(--duration-hover) var(--ease-out-cubic);
 }
 
+.c-stat-card__icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .c-stat-card:hover .c-stat-card__icon-wrap {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 /* Números y Cifras Masivas */
@@ -318,6 +325,12 @@
 
   .c-stat-card {
     padding: 28px 20px;
+    min-height: auto;
+  }
+
+  .c-stat-card__icon-wrap {
+    width: 84px;
+    height: 84px;
   }
 
   .c-huella-wiener__footer {

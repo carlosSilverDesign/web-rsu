@@ -4,6 +4,49 @@
  * Fuentes de verdad: Design.md y PROMPT_FRONTEND_RSU.md
  */
 
+/* ==========================================================================
+   0. FUENTE LOCAL DE PRUEBA: FOUNDERS GROTESK (assets/fonts/)
+   ========================================================================== */
+@font-face {
+  font-family: 'Founders Grotesk';
+  src: url('../fonts/FoundersGrotesk-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Founders Grotesk';
+  src: url('../fonts/FoundersGrotesk-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Founders Grotesk';
+  src: url('../fonts/FoundersGrotesk-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Founders Grotesk';
+  src: url('../fonts/FoundersGrotesk-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Founders Grotesk';
+  src: url('../fonts/FoundersGrotesk-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
    /* ==========================================================================
      1. TIPOGRAFÍA
@@ -27,6 +70,19 @@
    --title-serif-scale: 1.08em;                   /* Tamaño óptico frente a Lato (ej. 1.05em, 1.08em, 1.12em, 1.15em) */
    --title-serif-weight: 500;                     /* Peso: 400, 500, 600 o 700 */
    --title-serif-color: var(--color-primary-teal); /* Color: #0F848F, #09A5B1, etc. */
+
+   /* ==========================================================================
+      1.2 PRUEBA DE TIPOGRAFÍA EN TÍTULOS (FOUNDERS GROTESK)
+      Modifica los pesos aquí para probar entre:
+        - 500 = Medium   (FoundersGrotesk-Medium.otf)
+        - 600 = Semibold (FoundersGrotesk-Semibold.otf)
+        - 700 = Bold     (FoundersGrotesk-Bold.otf)
+      ========================================================================== */
+   --font-title-test: 'Founders Grotesk', var(--font-heading);
+   --title-test-weight: 600;            /* Peso para títulos de sección (.c-section-title, etc.) */
+   --card-title-test-weight: 600;       /* Peso para títulos de cards (.c-*-card__title, etc.) */
+   --title-test-line-height: 1.08;      /* Interlineado compacto para títulos de sección */
+   --card-title-test-line-height: 1.15; /* Interlineado compacto para títulos de cards */
 
    /* Escala tipográfica */
    --font-size-xs: 0.75rem;

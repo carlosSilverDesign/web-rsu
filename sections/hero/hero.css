@@ -170,11 +170,11 @@
 }
 
 .c-hero-slide__title {
-  font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
-  font-weight: var(--font-weight-black);
+  font-family: var(--font-title-test);
+  font-size: clamp(2.25rem, 4.4vw, 3.7rem);
+  font-weight: var(--title-test-weight, 600);
   color: #FFFFFF;
-  line-height: 1.15;
+  line-height: 0.8;
   margin-bottom: var(--space-base);
   letter-spacing: -0.02em;
 }
