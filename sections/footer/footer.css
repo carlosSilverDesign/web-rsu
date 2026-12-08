@@ -5,16 +5,73 @@
  */
 
 /* ==========================================================================
-   1. CONTENEDOR DEL FOOTER
+   1. CONTENEDOR DEL FOOTER E ILUSTRACIÓN VECTORIAL INTEGRADA
    ========================================================================== */
+:root {
+  /* Altura del escenario vectorial (1280:160 = 12.5vw) para integrarse sobre el fondo de la sección previa */
+  --footer-art-pull: 12.5vw;
+}
+
+/* Extiende el fondo de la última sección de cada página detrás del cielo transparente del SVG */
+main > section:last-child,
+main > #modelo-rsu-mount:last-child > section:last-child {
+  padding-bottom: calc(var(--space-4xl) + var(--footer-art-pull));
+}
+
+@media (max-width: 992px) {
+  main > section:last-child,
+  main > #modelo-rsu-mount:last-child > section:last-child {
+    padding-bottom: calc(var(--space-3xl) + var(--footer-art-pull));
+  }
+}
+
+@media (max-width: 576px) {
+  main > section:last-child,
+  main > #modelo-rsu-mount:last-child > section:last-child {
+    padding-bottom: calc(var(--space-2xl) + var(--footer-art-pull));
+  }
+}
+
 .c-footer {
-  background-color: #0F172A; /* Slate muy oscuro institucional */
+  background-color: transparent;
   color: #FFFFFF;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: var(--space-4xl);
-  padding-bottom: var(--space-2xl);
   position: relative;
   z-index: 10;
+  margin-top: calc(-1 * var(--footer-art-pull));
+}
+
+/* Escenario superior con la ilustración vectorial (footer-rsu) */
+.c-footer__artwork {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  line-height: 0;
+}
+
+.c-footer__art-stage {
+  position: relative;
+  width: 100%;
+}
+
+/* Capa principal de olas al 100% de ancho manteniendo proporción natural (sin estiramiento forzado) */
+.c-footer__art-waves {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px; /* Evita líneas subpíxel entre el SVG y el bloque azul del footer */
+}
+
+/* Bloque principal del contenido del footer con el mismo azul institucional (#0F172A) */
+.c-footer__body {
+  background-color: #0F172A; /* Slate muy oscuro institucional */
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-2xl);
+  position: relative;
+  z-index: 3;
 }
 
 /* ==========================================================================
@@ -234,8 +291,8 @@
 }
 
 @media (max-width: 640px) {
-  .c-footer {
-    padding-top: var(--space-3xl);
+  .c-footer__body {
+    padding-top: var(--space-lg);
   }
 
   .c-footer__grid {
