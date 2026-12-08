@@ -19,7 +19,6 @@
   background-size: 200px 200px, cover;
   color: #FFFFFF;
   overflow: hidden;
-  padding-top: var(--space-4xl);
   padding-bottom: var(--space-4xl);
 }
 
@@ -314,7 +313,6 @@
 
 @media (max-width: 640px) {
   .c-huella-wiener {
-    padding-top: var(--space-3xl);
     padding-bottom: var(--space-3xl);
   }
 

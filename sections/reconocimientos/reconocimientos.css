@@ -10,7 +10,6 @@
 .c-reconocimientos {
   background-color: #FFFFFF;
   position: relative;
-  padding-top: var(--space-4xl);
   padding-bottom: var(--space-4xl);
   overflow: hidden;
 }
@@ -217,7 +216,6 @@
 
 @media (max-width: 640px) {
   .c-reconocimientos {
-    padding-top: var(--space-3xl);
     padding-bottom: var(--space-3xl);
   }
 

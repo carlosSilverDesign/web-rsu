@@ -62,12 +62,12 @@ main > #modelo-rsu-mount:last-child > section:last-child {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: -1px; /* Evita líneas subpíxel entre el SVG y el bloque azul del footer */
 }
 
 /* Bloque principal del contenido del footer con el mismo azul institucional (#0F172A) */
 .c-footer__body {
   background-color: #0F172A; /* Slate muy oscuro institucional */
+  margin-top: -2px; /* Superpone el cuerpo sobre el borde inferior del SVG para eliminar la línea subpíxel */
   padding-top: var(--space-xl);
   padding-bottom: var(--space-2xl);
   position: relative;

@@ -12,7 +12,6 @@
   position: relative;
   overflow: hidden;
   overflow: clip; /* Evita crear un scroll container que bloquee CSS view-timeline */
-  padding-top: var(--space-4xl);
   padding-bottom: var(--space-4xl);
 }
 
@@ -586,7 +585,6 @@
 
 @media (max-width: 640px) {
   .c-modelo-rsu {
-    padding-top: var(--space-3xl);
     padding-bottom: var(--space-3xl);
   }
 

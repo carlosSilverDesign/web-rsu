@@ -11,7 +11,6 @@
   background-color: var(--color-bg-body);
   position: relative;
   overflow: hidden;
-  padding-top: var(--space-4xl);
   padding-bottom: var(--space-4xl);
 }
 

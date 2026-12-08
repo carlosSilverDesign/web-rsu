@@ -105,20 +105,20 @@ html.lenis-smooth {
 /* Espaciado vertical estándar de secciones */
 .section-wrap {
   position: relative;
-  padding-top: var(--space-4xl);
+  padding-top: 3.5rem;
   padding-bottom: var(--space-4xl);
 }
 
 @media (max-width: 992px) {
   .section-wrap {
-    padding-top: var(--space-3xl);
+    padding-top: 2.5rem;
     padding-bottom: var(--space-3xl);
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .section-wrap {
-    padding-top: var(--space-2xl);
+    padding-top: 1.75rem;
     padding-bottom: var(--space-2xl);
   }
 }

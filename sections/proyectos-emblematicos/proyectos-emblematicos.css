@@ -35,14 +35,14 @@
    ========================================================================== */
 .c-proyectos-section {
   background-color: var(--color-bg-light, #F8FAFC);
-  padding: var(--space-4xl) 0;
+  padding-bottom: var(--space-4xl);
   position: relative;
   overflow-x: clip;
 }
 
 @media (max-width: 768px) {
   .c-proyectos-section {
-    padding: var(--space-xl) 0;
+    padding-bottom: var(--space-xl);
   }
 }
 
@@ -119,9 +119,11 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-height: 270px;
-  gap: var(--space-md);
+  min-height: 280px;
+  gap: var(--space-lg);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: transform var(--duration-fast, 0.25s) ease,
     box-shadow var(--duration-fast, 0.25s) ease,
     border-color var(--duration-fast, 0.25s) ease;
@@ -129,12 +131,15 @@
 
 @media (max-width: 580px) {
   .c-area-card {
-    padding: var(--space-lg) var(--space-md);
+    padding: var(--space-xl) var(--space-md);
     min-height: auto;
+    gap: 18px;
   }
 }
 
-.c-area-card:hover {
+.c-area-card:hover,
+.c-area-card:focus-visible,
+.c-area-card.is-active {
   transform: translateY(-4px);
   box-shadow: 0 10px 24px rgba(15, 132, 143, 0.12);
   border-color: var(--color-primary-teal, #0F848F);
@@ -142,6 +147,8 @@
 
 /* Espacio ampliado para icono SVG ilustrado sin fondo */
 .c-area-card__icon {
+  position: relative;
+  z-index: 1;
   width: 124px;
   height: 124px;
   border-radius: 0;
@@ -150,17 +157,48 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-bottom: 4px;
+  margin-bottom: 0;
   transition: transform var(--duration-fast, 0.25s) ease;
 }
 
-.c-area-card:hover .c-area-card__icon {
+/* Círculo decorativo animado (#F9B926 al 12%) detrás del ícono */
+.c-area-card__icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  background-color: rgba(249, 185, 38, 0.12);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.c-area-card:hover .c-area-card__icon,
+.c-area-card:focus-visible .c-area-card__icon,
+.c-area-card:active .c-area-card__icon,
+.c-area-card.is-active .c-area-card__icon {
   transform: scale(1.06);
+}
+
+.c-area-card:hover .c-area-card__icon::before,
+.c-area-card:focus-visible .c-area-card__icon::before,
+.c-area-card:active .c-area-card__icon::before,
+.c-area-card.is-active .c-area-card__icon::before {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
 }
 
 .c-area-card__icon svg,
 .c-area-card__icon img,
 .c-area-card__icon-img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -171,6 +209,11 @@
   .c-area-card__icon {
     width: 96px;
     height: 96px;
+  }
+
+  .c-area-card__icon::before {
+    width: 116px;
+    height: 116px;
   }
 }
 
@@ -183,12 +226,19 @@
 
 .c-area-card__name {
   font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--color-slate-dark, #1E293B);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-slate-dark, #0F172A);
   margin: 0;
   max-width: 240px;
+}
+
+@media (max-width: 580px) {
+  .c-area-card__name {
+    font-size: 1.08rem;
+  }
 }
 
 /* ==========================================================================
@@ -432,6 +482,13 @@
   color: #64748B;
 }
 
+img.c-proyecto-photo {
+  display: block;
+  padding: 0;
+  background-color: transparent;
+  object-fit: cover;
+}
+
 .c-proyecto-photo svg {
   width: 42px;
   height: 42px;
@@ -504,20 +561,21 @@
   }
 }
 
-.c-proyecto-card__title {
+main .c-proyectos-section .c-proyecto-card .c-proyecto-card__title {
   font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 1.8vw, 1.75rem);
-  font-weight: 800;
-  color: var(--color-slate-dark, #1E293B);
-  line-height: 1.25;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 800 !important;
+  color: var(--color-slate-dark, #0F172A);
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em;
   margin-top: 0;
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
 }
 
 @media (max-width: 768px) {
-  .c-proyecto-card__title {
-    font-size: 1.22rem;
-    margin-bottom: 6px;
+  main .c-proyectos-section .c-proyecto-card .c-proyecto-card__title {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
   }
 }
 
@@ -891,6 +949,12 @@
   transition: transform var(--duration-hover, 0.2s) ease, box-shadow var(--duration-hover, 0.2s) ease, border-color var(--duration-hover, 0.2s) ease;
 }
 
+@media (max-width: 640px) {
+  .c-academico-card {
+    padding: 0 16px 18px;
+  }
+}
+
 .c-academico-card:hover {
   border-color: #CBD5E1;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
@@ -943,6 +1007,15 @@
   color: #64748B;
 }
 
+@media (max-width: 640px) {
+  .c-academico-card__media {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+    border-radius: 0;
+  }
+}
+
 .c-academico-card__media svg {
   width: 32px;
   height: 32px;
@@ -958,15 +1031,17 @@
 }
 
 .c-academico-card__body {
-  padding: 1.25rem;
+  padding: 0;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
-@media (max-width: 580px) {
+@media (max-width: 640px) {
   .c-academico-card__body {
-    padding: 14px;
+    padding: 0;
+    margin-top: 14px;
   }
 }
 
@@ -976,31 +1051,41 @@
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  padding: 3px 8px;
-  white-space: nowrap;
+  line-height: 1.3;
+  padding: 4px 10px;
+  white-space: normal;
+  text-align: left;
   max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 /* Titulares con mayor fuerza tipográfica (Lato Black 900) */
-.c-academico-card__title {
+main .c-academico-card .c-academico-card__body .c-academico-card__title {
   font-family: var(--font-heading);
   font-size: 1.2rem;
-  font-weight: 900;
+  font-weight: 800 !important;
   color: var(--color-slate-dark, #1E293B);
-  line-height: 1.3;
+  line-height: 1.22 !important;
   margin-top: 0;
   margin-bottom: 10px;
   letter-spacing: -0.01em;
-  min-height: 2.6em;
+  min-height: 2.44em;
+  max-height: 2.44em;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-@media (max-width: 580px) {
-  .c-academico-card__title {
-    font-size: 1.05rem;
+@media (max-width: 640px) {
+  main .c-academico-card .c-academico-card__body .c-academico-card__title {
+    font-size: 1.25rem;
+    line-height: 1.22 !important;
+    min-height: 0;
+    max-height: 3.66em;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
 }
 

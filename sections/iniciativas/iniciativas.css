@@ -11,7 +11,6 @@
   position: relative;
   z-index: 5;
   background-color: var(--color-bg-body);
-  padding-top: var(--space-3xl);
   padding-bottom: var(--space-4xl);
 }
 
@@ -151,23 +150,29 @@
 
 @media (max-width: 640px) {
   .c-iniciativas {
-    padding-top: var(--space-2xl);
     padding-bottom: var(--space-3xl);
   }
 
   .c-iniciativas__grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-base);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
   }
 
   .c-iniciativa-card {
-    padding: 24px 20px;
+    padding: 18px 14px;
     min-height: auto;
   }
 
   .c-iniciativa-card__icon-wrap {
-    width: 84px;
-    height: 84px;
+    width: 96px;
+    height: 96px;
+    margin-bottom: var(--space-sm);
+  }
+
+  .c-iniciativa-card__title {
+    font-size: 1rem;
+    margin-bottom: var(--space-base);
+    overflow-wrap: break-word;
   }
 
   .c-iniciativa-card__btn {

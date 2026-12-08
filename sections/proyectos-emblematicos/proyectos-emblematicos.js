@@ -11,6 +11,32 @@
  */
 
 export function initProyectosEmblematicos() {
+  // ==========================================================================
+  // 0. INTERACCIÓN TÁCTIL PARA ÁREAS DE INTERVENCIÓN (CÍRCULO #F9B926 EN MOBILE)
+  // ==========================================================================
+  const areaCards = document.querySelectorAll('.c-areas-grid .c-area-card');
+  if (areaCards.length > 0) {
+    areaCards.forEach((card) => {
+      card.addEventListener('click', (event) => {
+        const isTouchLike = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        if (!isTouchLike) return;
+
+        event.stopPropagation();
+        const wasActive = card.classList.contains('is-active');
+        areaCards.forEach((c) => c.classList.remove('is-active'));
+        if (!wasActive) {
+          card.classList.add('is-active');
+        }
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.c-areas-grid .c-area-card')) {
+        areaCards.forEach((c) => c.classList.remove('is-active'));
+      }
+    });
+  }
+
   const swiperElement = document.querySelector('.js-proyectos-swiper');
   
   // ==========================================================================

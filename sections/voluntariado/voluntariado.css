@@ -14,7 +14,7 @@
    ========================================================================== */
 .c-voluntariado-section {
   background-color: var(--color-bg-light, #F8FAFC);
-  padding: var(--space-4xl) 0;
+  padding-bottom: var(--space-4xl);
   position: relative;
   overflow-x: clip;
 }
